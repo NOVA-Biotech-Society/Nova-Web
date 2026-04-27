@@ -1,0 +1,839 @@
+# NOVA — Plan de réalisation du site web
+
+## 1. Rôle de ce document
+
+Ce document est la source de vérité du projet web Nova.
+
+Avant chaque tâche, Codex doit :
+1. Lire ce fichier.
+2. Comprendre l’objectif global du site.
+3. Vérifier les contraintes de vocabulaire, de design et de structure.
+4. Réaliser uniquement la tâche demandée.
+5. Mettre à jour ce fichier après chaque changement significatif.
+
+Après chaque tâche, Codex doit mettre à jour :
+- l’état d’avancement ;
+- les fichiers modifiés ;
+- les décisions prises ;
+- les prochaines tâches ;
+- les points à clarifier si nécessaire.
+
+---
+
+## 2. Présentation du projet Nova
+
+Nova est une startup étudiante qui développe un prototype de dispositif d’assistance au mouvement.
+
+L’objectif est d’aider les musulmans ayant des difficultés au niveau des genoux à accomplir certains mouvements de la prière avec plus de confort, de stabilité, de confiance et de dignité.
+
+Le site web doit présenter :
+- la mission de Nova ;
+- le prototype ;
+- le fonctionnement général ;
+- l’état actuel du projet ;
+- les limites actuelles ;
+- les informations de sécurité ;
+- les ressources disponibles ;
+- un moyen simple de contacter l’équipe.
+
+Le site doit être suffisamment sérieux et crédible pour être montré à :
+- des partenaires ;
+- des mentors ;
+- des incubateurs ;
+- des investisseurs ;
+- des utilisateurs potentiels.
+
+---
+
+## 3. Contraintes importantes de vocabulaire
+
+### 3.1 Mots à éviter
+
+Ne jamais utiliser le mot :
+
+- prothèse
+
+Ne pas présenter Nova comme :
+- un produit médical certifié ;
+- un dispositif médical validé ;
+- une solution médicale ;
+- un traitement ;
+- une solution qui soigne ;
+- une solution qui guérit ;
+- une solution cliniquement prouvée.
+
+### 3.2 Formulations recommandées
+
+Utiliser plutôt :
+
+- dispositif d’assistance au mouvement ;
+- prototype d’assistance au mouvement ;
+- solution d’accompagnement des mouvements de la prière ;
+- assistance à la descente ;
+- assistance à la position assise ;
+- assistance à la remontée ;
+- confort ;
+- stabilité ;
+- dignité ;
+- confiance ;
+- prototype en développement.
+
+### 3.3 Phrase de prudence obligatoire
+
+Cette phrase doit apparaître sur la page Sécurité et peut aussi apparaître dans la FAQ :
+
+> Nova est actuellement un prototype en développement. Les informations présentées sur ce site ne constituent pas un avis médical et ne remplacent pas l’accompagnement d’un professionnel de santé.
+
+---
+
+## 4. Langues
+
+### V1
+
+La V1 du site est uniquement en français.
+
+### V2
+
+La V2 devra être en français et en anglais.
+
+Même si la V1 est uniquement en français, l’architecture du projet doit être pensée pour pouvoir ajouter l’anglais plus tard sans devoir tout refaire.
+
+---
+
+## 5. Direction visuelle
+
+Le site doit avoir un style :
+
+- clair ;
+- médical ;
+- rassurant ;
+- professionnel ;
+- humain ;
+- moderne ;
+- premium ;
+- accessible.
+
+Le site doit utiliser les couleurs du logo Nova.
+
+Si les couleurs exactes du logo ne sont pas encore disponibles dans le repo, utiliser temporairement des couleurs sobres et facilement remplaçables dans la configuration Tailwind.
+
+### Inspiration structurelle
+
+Le site peut s’inspirer de la structure du site Pyka Pelican 2 :
+
+- hero fort ;
+- grandes sections visuelles ;
+- storytelling produit ;
+- bénéfices clairs ;
+- fonctionnement expliqué simplement ;
+- section sécurité ;
+- FAQ ;
+- CTA final.
+
+Attention : il ne faut pas copier le style sombre ou industriel. Nova doit avoir une identité plus claire, médicale et humaine.
+
+---
+
+## 6. CTA principal
+
+Le CTA principal du site est :
+
+> Nous contacter
+
+CTA secondaires possibles :
+
+- Découvrir le dispositif
+- Comprendre le fonctionnement
+- Voir l’état du prototype
+- Poser une question
+
+---
+
+## 7. Stack technique
+
+Stack obligatoire :
+
+- Next.js
+- App Router
+- TypeScript
+- Tailwind CSS
+- Composants modulaires
+- Responsive mobile-first
+- Pas de backend complexe pour la V1
+
+Le formulaire de contact peut être simulé en V1, mais il doit être conçu pour être branché plus tard à :
+- une API route ;
+- un service email ;
+- un CRM ;
+- Formspree ;
+- Resend ;
+- HubSpot ;
+- autre outil équivalent.
+
+---
+
+## 8. Structure recommandée du projet
+
+```txt
+app/
+  layout.tsx
+  page.tsx
+  dispositif/
+    page.tsx
+  fonctionnement/
+    page.tsx
+  securite/
+    page.tsx
+  ressources/
+    page.tsx
+  a-propos/
+    page.tsx
+  contact/
+    page.tsx
+
+components/
+  layout/
+    Header.tsx
+    Footer.tsx
+    MobileMenu.tsx
+  sections/
+    HeroSection.tsx
+    ProblemSection.tsx
+    SolutionSection.tsx
+    BenefitsSection.tsx
+    PrototypeSection.tsx
+    SafetyPreviewSection.tsx
+    FAQPreviewSection.tsx
+    CTASection.tsx
+  ui/
+    Button.tsx
+    Container.tsx
+    Section.tsx
+    Card.tsx
+    Badge.tsx
+    FeatureCard.tsx
+    PageHeader.tsx
+    SpecTable.tsx
+    FAQItem.tsx
+  forms/
+    ContactForm.tsx
+
+data/
+  navigation.ts
+  faq.ts
+  specs.ts
+  content.ts
+
+public/
+  images/
+    logo/
+    prototype/
+    team/
+  documents/
+
+styles/
+```
+
+---
+
+## 9. Pages à créer
+
+### 9.1 Accueil
+
+Route :
+
+```txt
+/
+```
+
+Sections dans l’ordre :
+
+1. Hero section
+2. Section problème
+3. Section solution
+4. Section mouvements accompagnés
+5. Section bénéfices
+6. Section prototype
+7. Section sécurité et confiance
+8. Section ressources
+9. FAQ courte
+10. CTA final
+
+Hero recommandé :
+
+```txt
+Titre :
+Nova accompagne les mouvements de la prière avec confort, stabilité et dignité.
+
+Sous-titre :
+Un prototype de dispositif d’assistance au mouvement pensé pour aider la descente, la position assise et la remontée lors de la prière.
+
+CTA principal :
+Nous contacter
+
+CTA secondaire :
+Découvrir le dispositif
+```
+
+Section problème :
+
+```txt
+Pour certaines personnes, les mouvements de la prière peuvent devenir difficiles à cause d’une gêne, d’une faiblesse ou d’une limitation au niveau des genoux. La descente, la position assise, la prosternation ou la remontée peuvent demander un effort important.
+
+Nova est né pour explorer une solution d’assistance douce, respectueuse et pensée autour de ces mouvements.
+```
+
+Section solution :
+
+```txt
+Nova développe un prototype de dispositif externe d’assistance au mouvement. Son objectif est d’accompagner certains gestes de la prière en apportant plus de stabilité, de confort et de confiance à l’utilisateur.
+```
+
+Cartes à prévoir :
+
+- Assistance au mouvement
+- Confort et stabilité
+- Respect de la pratique
+- Prototype en développement
+
+---
+
+### 9.2 Page Le dispositif
+
+Route recommandée :
+
+```txt
+/dispositif
+```
+
+Nom affiché :
+
+```txt
+Le dispositif
+```
+
+Sections :
+
+1. Hero produit
+2. Présentation générale
+3. Objectif du prototype
+4. Composants principaux
+5. Confort et ajustement
+6. Spécifications provisoires
+7. État actuel du prototype
+8. Limites actuelles
+9. CTA contact
+
+Composants à présenter :
+
+- Structure externe d’assistance
+- Zone d’accompagnement du genou
+- Système d’ajustement
+- Support ou coussin de confort
+- Mécanisme d’assistance à la descente et à la remontée
+- Éléments de contrôle ou de détection uniquement si confirmés plus tard
+
+---
+
+### 9.3 Page Fonctionnement
+
+Route recommandée :
+
+```txt
+/fonctionnement
+```
+
+Sections :
+
+1. Hero explicatif
+2. Principe général
+3. Les mouvements accompagnés
+4. Séquence d’utilisation
+5. Schéma simplifié
+6. Ce que Nova ne fait pas
+7. CTA contact
+
+Schéma textuel :
+
+```txt
+Intention de mouvement → Accompagnement mécanique → Stabilisation → Transition plus contrôlée
+```
+
+Étapes :
+
+1. L’utilisateur se prépare au mouvement.
+2. Le dispositif accompagne progressivement la descente.
+3. Il aide à maintenir une posture plus stable.
+4. Il accompagne la remontée.
+
+Texte important :
+
+```txt
+Nova ne remplace pas le mouvement de l’utilisateur. Le prototype vise à accompagner le mouvement afin de réduire l’effort ressenti et d’améliorer la confiance pendant certaines transitions.
+```
+
+---
+
+### 9.4 Page Sécurité
+
+Route recommandée :
+
+```txt
+/securite
+```
+
+Sections :
+
+1. Sécurité d’abord
+2. Prototype en développement
+3. Tests et validations à prévoir
+4. Limites actuelles
+5. Transparence
+6. Avertissement important
+7. CTA contact
+
+Texte obligatoire :
+
+```txt
+Nova est actuellement un prototype en développement. Les informations présentées sur ce site ne constituent pas un avis médical et ne remplacent pas l’accompagnement d’un professionnel de santé.
+```
+
+Ne pas affirmer :
+
+- certifié ;
+- cliniquement validé ;
+- médicalement prouvé ;
+- adapté à tous.
+
+---
+
+### 9.5 Page Ressources
+
+Route recommandée :
+
+```txt
+/ressources
+```
+
+Sections :
+
+1. Documents Nova
+2. Brochure
+3. Fiche technique
+4. Images ou visuels du prototype
+5. Vidéos de démonstration
+6. Presse ou présentation
+7. CTA contact
+
+Placeholders acceptés en V1 :
+
+- Brochure bientôt disponible
+- Fiche technique bientôt disponible
+- Vidéo de démonstration bientôt disponible
+
+Prévoir :
+
+```txt
+public/documents/
+public/images/
+```
+
+---
+
+### 9.6 Page À propos
+
+Route recommandée :
+
+```txt
+/a-propos
+```
+
+Sections :
+
+1. Mission
+2. Pourquoi Nova existe
+3. Startup étudiante
+4. Valeurs
+5. Équipe
+6. Vision
+7. CTA contact
+
+Valeurs :
+
+- Dignité
+- Accessibilité
+- Respect
+- Innovation utile
+- Sécurité
+- Confiance
+
+Texte recommandé :
+
+```txt
+Nova est une startup étudiante née d’un objectif simple : utiliser l’ingénierie pour répondre à un besoin humain, concret et profondément lié à la dignité dans la pratique quotidienne de la prière.
+```
+
+---
+
+### 9.7 Page Contact
+
+Route recommandée :
+
+```txt
+/contact
+```
+
+Formulaire :
+
+- Nom
+- Email
+- Ville / pays
+- Profil :
+  - Utilisateur potentiel
+  - Proche / aidant
+  - Professionnel
+  - Partenaire
+  - Autre
+- Message
+- Case de consentement
+- Bouton : Envoyer ma demande
+
+Le formulaire peut être simulé en V1.
+
+Afficher un message de succès après soumission.
+
+Texte de consentement :
+
+```txt
+J’accepte que Nova utilise les informations transmises pour répondre à ma demande.
+```
+
+---
+
+## 10. Données structurées à créer
+
+### 10.1 data/specs.ts
+
+Créer un fichier :
+
+```txt
+data/specs.ts
+```
+
+Contenu initial :
+
+```ts
+export const productSpecs = [
+  {
+    label: "Type de solution",
+    value: "Prototype de dispositif externe d’assistance au mouvement",
+  },
+  {
+    label: "Usage visé",
+    value: "Accompagnement de certains mouvements de la prière",
+  },
+  {
+    label: "Mouvements concernés",
+    value: "Descente, position assise, transition et remontée",
+  },
+  {
+    label: "Statut",
+    value: "Prototype en développement",
+  },
+  {
+    label: "Disponibilité",
+    value: "Non commercialisé pour le moment",
+  },
+];
+```
+
+---
+
+### 10.2 data/faq.ts
+
+Créer un fichier :
+
+```txt
+data/faq.ts
+```
+
+Questions à inclure :
+
+1. À qui s’adresse Nova ?
+2. Nova est-il déjà disponible ?
+3. Nova est-il un dispositif médical ?
+4. Est-ce que Nova remplace un avis médical ?
+5. Quels mouvements le prototype cherche-t-il à accompagner ?
+6. Peut-on utiliser Nova à la maison ou à la mosquée ?
+7. Comment contacter l’équipe ?
+8. Le produit est-il commercialisé ?
+9. Est-ce que Nova utilise le mot interdit dans ce document ?
+10. Peut-on voir une démonstration ?
+
+Réponse importante pour la question médicale :
+
+```txt
+Nova est actuellement présenté comme un prototype d’assistance au mouvement. Il n’est pas présenté comme un dispositif médical certifié et ne remplace pas l’avis d’un professionnel de santé.
+```
+
+---
+
+### 10.3 data/navigation.ts
+
+Créer un fichier :
+
+```txt
+data/navigation.ts
+```
+
+Navigation principale :
+
+- Accueil
+- Le dispositif
+- Fonctionnement
+- Sécurité
+- Ressources
+- À propos
+- Contact
+
+CTA :
+
+- Nous contacter
+
+---
+
+## 11. SEO
+
+Ajouter les métadonnées SEO pour chaque page.
+
+### Accueil
+
+Title :
+
+```txt
+Nova — Assistance au mouvement pour la prière
+```
+
+Description :
+
+```txt
+Nova développe un prototype de dispositif d’assistance au mouvement conçu pour accompagner certains gestes de la prière avec confort, stabilité et dignité.
+```
+
+### Pages internes
+
+Titres :
+
+- Le dispositif — Nova
+- Fonctionnement — Nova
+- Sécurité — Nova
+- Ressources — Nova
+- À propos — Nova
+- Contact — Nova
+
+L’architecture doit permettre une V2 multilingue français / anglais.
+
+---
+
+## 12. Accessibilité
+
+Critères à respecter :
+
+- navigation clavier ;
+- contraste suffisant ;
+- boutons avec texte clair ;
+- images avec attribut alt ;
+- formulaire accessible ;
+- pas d’animation obligatoire ;
+- respect de `prefers-reduced-motion` si des animations sont utilisées ;
+- responsive mobile ;
+- taille de clic confortable.
+
+---
+
+## 13. Performance
+
+Objectifs Lighthouse :
+
+- Performance : 85+
+- Accessibilité : 90+
+- Best Practices : 90+
+- SEO : 90+
+
+Bonnes pratiques :
+
+- utiliser `next/image` pour les images ;
+- éviter les librairies inutiles ;
+- garder les composants légers ;
+- lazy loading si nécessaire ;
+- ne pas charger de grosses images non optimisées.
+
+---
+
+## 14. Assets à intégrer
+
+Le projet pourra contenir :
+
+- logo officiel Nova ;
+- couleurs exactes du logo ;
+- images ou renders du prototype ;
+- images de l’équipe ;
+- brochure ;
+- fiche technique ;
+- pitch deck ;
+- vidéo de démonstration.
+
+Emplacements recommandés :
+
+```txt
+public/images/logo/
+public/images/prototype/
+public/images/team/
+public/documents/
+```
+
+Si les assets réels ne sont pas encore disponibles, utiliser des placeholders propres sans casser le layout.
+
+---
+
+## 15. README à créer
+
+Créer un fichier :
+
+```txt
+README.md
+```
+
+Le README doit contenir :
+
+- nom du projet ;
+- objectif du site ;
+- stack technique ;
+- installation ;
+- commandes ;
+- structure du projet ;
+- pages disponibles ;
+- choix de vocabulaire ;
+- prochaines étapes.
+
+Commandes à documenter :
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run lint
+```
+
+---
+
+## 16. TODO à créer
+
+Créer un fichier :
+
+```txt
+TODO.md
+```
+
+Inclure :
+
+- Ajouter logo officiel Nova
+- Ajouter couleurs exactes du logo dans Tailwind
+- Ajouter images réelles du prototype
+- Ajouter vidéo de démonstration
+- Ajouter brochure PDF
+- Ajouter fiche technique
+- Brancher formulaire à un email ou CRM
+- Ajouter version anglaise V2
+- Ajouter politique de confidentialité finale
+- Ajouter mentions légales
+- Ajouter analytics privacy-friendly
+- Faire audit accessibilité
+- Faire revue juridique des formulations liées à la santé
+
+---
+
+## 17. Journal d’avancement
+
+Codex doit mettre cette section à jour après chaque tâche terminée.
+
+### État global
+
+- [x] Projet initialisé
+- [x] Tailwind configuré
+- [x] Layout global créé
+- [x] Header créé
+- [x] Footer créé
+- [x] Composants UI créés
+- [x] Page Accueil créée
+- [x] Page Le dispositif créée
+- [x] Page Fonctionnement créée
+- [x] Page Sécurité créée
+- [x] Page Ressources créée
+- [x] Page À propos créée
+- [x] Page Contact créée
+- [x] FAQ créée
+- [x] Specs créées
+- [x] SEO ajouté
+- [x] Accessibilité vérifiée
+- [x] README créé
+- [x] TODO créé
+
+### Dernières modifications
+
+| Date | Tâche | Fichiers modifiés | Notes |
+|---|---|---|---|
+| 2026-04-27 | Création de la base V1 du site Nova | `app/`, `components/`, `data/`, `public/`, `package.json`, `next.config.ts`, `README.md`, `TODO.md`, `NOVA_IMPLEMENTATION_PLAN.md` | Bootstrap Next.js App Router + Tailwind, pages V1 en français, navigation responsive, formulaire simulé, lint OK, build OK |
+
+### Décisions prises
+
+| Date | Décision | Raison |
+|---|---|---|
+| 2026-04-27 | Centraliser les textes et métadonnées dans `data/content.ts` | Préparer une V2 français / anglais sans refondre les pages |
+| 2026-04-27 | Utiliser des tokens de couleur temporaires sobres dans `app/globals.css` | Remplacer facilement la palette dès réception des couleurs exactes du logo |
+| 2026-04-27 | Utiliser une pile de polices locale et un build Webpack pour `npm run build` | Garantir un build reproductible dans l’environnement actuel sans dépendance réseau aux Google Fonts ni contrainte Turbopack |
+
+### Points à clarifier
+
+- Couleurs exactes du logo Nova
+- Logo officiel à intégrer
+- Images ou renders définitifs du prototype
+- Texte final de la mission
+- Statut exact du prototype
+- Membres de l’équipe à afficher
+- Coordonnées de contact officielles
+- Présence ou non d’une brochure PDF en V1
+- Domaine de production ou URL publique à utiliser plus tard pour les métadonnées définitives
+
+---
+
+## 18. Règles de travail pour Codex
+
+À chaque intervention, Codex doit :
+
+1. Lire ce fichier.
+2. Respecter la direction produit.
+3. Respecter le vocabulaire autorisé.
+4. Ne pas utiliser le mot interdit défini dans ce document.
+5. Ne pas ajouter de promesses médicales.
+6. Garder le site en français pour la V1.
+7. Garder l’architecture prête pour une V2 français / anglais.
+8. Mettre à jour ce fichier après chaque tâche.
+9. Ajouter les tâches terminées dans le journal d’avancement.
+10. Signaler clairement les points bloquants ou incertains.
+
+---
+
+## 19. Résultat attendu
+
+À la fin, le site doit :
+
+- être entièrement en français ;
+- avoir un style clair, médical, rassurant et professionnel ;
+- utiliser les couleurs du logo Nova ;
+- présenter Nova comme un prototype ;
+- ne jamais utiliser le mot interdit défini dans ce document ;
+- avoir un CTA principal “Nous contacter” ;
+- être responsive ;
+- être proprement structuré ;
+- être suffisamment crédible pour être montré à des partenaires, mentors, incubateurs ou investisseurs.

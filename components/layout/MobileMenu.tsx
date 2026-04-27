@@ -1,0 +1,63 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { navigationItems, primaryCta } from "@/data/navigation";
+
+export function MobileMenu() {
+  const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div className="md:hidden">
+      <button
+        aria-controls="mobile-navigation"
+        aria-expanded={isOpen}
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-sm"
+        onClick={() => setIsOpen((current) => !current)}
+        type="button"
+      >
+        <span className="sr-only">{isOpen ? "Fermer le menu" : "Ouvrir le menu"}</span>
+        <span aria-hidden="true" className="text-lg font-semibold">
+          {isOpen ? "×" : "≡"}
+        </span>
+      </button>
+
+      {isOpen ? (
+        <div className="absolute inset-x-0 top-[calc(100%+0.75rem)] z-40 px-4" id="mobile-navigation">
+          <div className="rounded-[28px] border border-border bg-surface p-5 shadow-[0_24px_60px_-32px_rgba(18,48,71,0.36)]">
+            <nav aria-label="Navigation mobile">
+              <ul className="space-y-2">
+                {navigationItems.map((item) => {
+                  const isActive = pathname === item.href;
+
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        className={[
+                          "block rounded-2xl px-4 py-3 text-sm font-medium",
+                          isActive ? "bg-primary/8 text-primary" : "text-foreground hover:bg-surface-alt/80",
+                        ].join(" ")}
+                        href={item.href}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+            <div className="mt-5">
+              <Button fullWidth href={primaryCta.href} onClick={() => setIsOpen(false)}>
+                {primaryCta.label}
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
