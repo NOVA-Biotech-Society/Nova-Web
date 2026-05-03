@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f8fb;
-  --foreground: #123047;
+  --background: #f6fafc;
+  --foreground: #101820;
   --surface: #ffffff;
-  --surface-alt: #eaf1f6;
-  --muted: #5f7383;
-  --border: #d7e3eb;
-  --primary: #0f5f7b;
+  --surface-alt: #eaf4f8;
+  --muted: #627889;
+  --border: #d4e5ee;
+  --primary: #2c6f8e;
   --primary-foreground: #ffffff;
-  --accent: #dcecf4;
-  --accent-strong: #9ec4d5;
+  --accent: #e2f0f6;
+  --accent-strong: #78a7c2;
   --success: #1f7a5a;
 }
 
@@ -38,13 +38,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   background-image:
-    radial-gradient(circle at top left, rgba(220, 236, 244, 0.85), transparent 32%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(245, 248, 251, 1));
+    radial-gradient(circle at top left, rgba(226, 240, 246, 0.9), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(246, 250, 252, 1));
   font-family: var(--font-sans);
 }
 
 ::selection {
-  background: rgba(15, 95, 123, 0.18);
+  background: rgba(44, 111, 142, 0.18);
   color: var(--foreground);
 }
 

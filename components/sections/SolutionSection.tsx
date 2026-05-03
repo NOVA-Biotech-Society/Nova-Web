@@ -16,6 +16,10 @@ export function SolutionSection() {
           <FeatureCard description={card.description} key={card.title} title={card.title} />
         ))}
       </div>
+      <div className="mt-10 rounded-lg border border-primary/15 bg-primary/8 px-5 py-5 text-sm leading-7 text-muted sm:px-6 sm:text-base">
+        Nova est présenté comme un prototype en développement : la page d’accueil explique l’intention, le cadre et les
+        limites avec un langage volontairement prudent.
+      </div>
     </Section>
   );
 }

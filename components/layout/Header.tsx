@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { Button } from "@/components/ui/Button";
@@ -7,24 +8,29 @@ import { navigationItems, primaryCta } from "@/data/navigation";
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/92 backdrop-blur-xl">
-      <Container className="relative">
-        <div className="flex h-18 items-center justify-between gap-4 py-4">
-          <Link className="flex items-center gap-3" href="/">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-              N
-            </span>
-            <div>
-              <span className="block text-lg font-semibold tracking-[0.08em] text-foreground uppercase">Nova</span>
+      <Container className="relative max-w-7xl">
+        <div className="flex h-20 items-center justify-between gap-6">
+          <Link className="flex min-w-fit items-center gap-3" href="/">
+            <Image
+              alt="Nova"
+              className="h-14 w-14 object-contain"
+              height={56}
+              priority
+              src="/images/logo/nova-logo-noir-transparent.png"
+              width={56}
+            />
+            <div className="hidden sm:block">
+              <span className="block text-lg font-semibold text-foreground uppercase">Nova</span>
               <span className="block text-xs text-muted">Prototype en développement</span>
             </div>
           </Link>
 
-          <nav aria-label="Navigation principale" className="hidden md:block">
-            <ul className="flex items-center gap-1">
+          <nav aria-label="Navigation principale" className="hidden flex-1 justify-center lg:flex">
+            <ul className="flex items-center justify-center gap-1 xl:gap-2">
               {navigationItems.map((item) => (
                 <li key={item.href}>
                   <Link
-                    className="rounded-full px-4 py-2 text-sm font-medium text-foreground/90 hover:bg-surface hover:text-primary"
+                    className="block whitespace-nowrap rounded-full px-3 py-2 text-center text-sm font-medium leading-none text-foreground/90 hover:bg-surface hover:text-primary xl:px-4"
                     href={item.href}
                   >
                     {item.label}
@@ -34,8 +40,10 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="hidden md:block">
-            <Button href={primaryCta.href}>{primaryCta.label}</Button>
+          <div className="hidden min-w-fit lg:block">
+            <Button className="whitespace-nowrap px-5" href={primaryCta.href}>
+              {primaryCta.label}
+            </Button>
           </div>
 
           <MobileMenu />

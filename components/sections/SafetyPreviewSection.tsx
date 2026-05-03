@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { content } from "@/data/content";
 
 const safetyPoints = [
-  "Aucune promesse de soin, de guérison ou de validation clinique.",
+  "Aucune allégation médicale ou validation clinique n’est formulée.",
   "Un prototype présenté avec ses limites actuelles et ses prochaines étapes.",
   "Un discours pensé pour rester crédible auprès des partenaires et des utilisateurs potentiels.",
 ];
@@ -18,7 +18,7 @@ export function SafetyPreviewSection() {
       title={content.home.safetyPreview.title}
     >
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <Card className="bg-primary text-primary-foreground">
+        <Card className="rounded-lg bg-primary text-primary-foreground">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-foreground/80">
             Avertissement important
           </p>
@@ -27,7 +27,7 @@ export function SafetyPreviewSection() {
 
         <div className="space-y-4">
           {safetyPoints.map((item) => (
-            <Card key={item}>
+            <Card className="rounded-lg" key={item}>
               <p className="text-sm leading-7 text-muted sm:text-base">{item}</p>
             </Card>
           ))}

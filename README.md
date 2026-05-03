@@ -79,7 +79,6 @@ public/
 
 ## Prochaines étapes
 
-- Ajouter le logo officiel Nova
 - Ajouter les couleurs exactes du logo
 - Ajouter les visuels réels du prototype
 - Connecter le formulaire à un canal de contact réel

@@ -25,6 +25,17 @@ export const metadata: Metadata = {
       fr: "/",
     },
   },
+  icons: {
+    icon: [
+      {
+        url: "/images/logo/nova-favicon.png",
+        type: "image/png",
+        sizes: "512x512",
+      },
+    ],
+    shortcut: "/images/logo/nova-favicon.png",
+    apple: "/images/logo/nova-favicon.png",
+  },
 };
 
 export const viewport: Viewport = {

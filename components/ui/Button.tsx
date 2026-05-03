@@ -43,7 +43,7 @@ function getButtonClasses({
 
   const variants = {
     primary:
-      "border-primary bg-primary text-primary-foreground hover:-translate-y-0.5 hover:bg-[#0b4f67]",
+      "border-primary bg-primary text-primary-foreground hover:-translate-y-0.5 hover:bg-[#245f7a]",
     secondary:
       "border-border bg-surface text-foreground hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary",
     ghost:

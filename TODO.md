@@ -1,13 +1,13 @@
-- Ajouter logo officiel Nova
-- Ajouter couleurs exactes du logo dans Tailwind
-- Ajouter images réelles du prototype
-- Ajouter vidéo de démonstration
-- Ajouter brochure PDF
-- Ajouter fiche technique
-- Brancher formulaire à un email ou CRM
-- Ajouter version anglaise V2
-- Ajouter politique de confidentialité finale
-- Ajouter mentions légales
-- Ajouter analytics privacy-friendly
-- Faire audit accessibilité
-- Faire revue juridique des formulations liées à la santé
+- [x] Ajouter logo officiel Nova
+- [ ] Ajouter couleurs exactes du logo dans Tailwind
+- [ ] Ajouter images réelles du prototype
+- [ ] Ajouter vidéo de démonstration
+- [ ] Ajouter brochure PDF
+- [ ] Ajouter fiche technique
+- [ ] Brancher formulaire à un email ou CRM
+- [ ] Ajouter version anglaise V2
+- [ ] Ajouter politique de confidentialité finale
+- [ ] Ajouter mentions légales
+- [ ] Ajouter analytics privacy-friendly
+- [ ] Faire audit accessibilité
+- [ ] Faire revue juridique des formulations liées à la santé

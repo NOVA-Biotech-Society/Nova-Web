@@ -767,6 +767,7 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - [x] Composants UI créés
 - [x] Page Accueil créée
 - [x] Page Le dispositif créée
+- [x] Page Le dispositif améliorée en page produit premium
 - [x] Page Fonctionnement créée
 - [x] Page Sécurité créée
 - [x] Page Ressources créée
@@ -784,6 +785,12 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 | Date | Tâche | Fichiers modifiés | Notes |
 |---|---|---|---|
 | 2026-04-27 | Création de la base V1 du site Nova | `app/`, `components/`, `data/`, `public/`, `package.json`, `next.config.ts`, `README.md`, `TODO.md`, `NOVA_IMPLEMENTATION_PLAN.md` | Bootstrap Next.js App Router + Tailwind, pages V1 en français, navigation responsive, formulaire simulé, lint OK, build OK |
+| 2026-04-27 | Intégration du logo Nova et correction du header | `components/layout/Header.tsx`, `components/layout/Footer.tsx`, `components/sections/HeroSection.tsx`, `public/images/logo/`, `NOVA_IMPLEMENTATION_PLAN.md`, `TODO.md` | Logo ajouté aux emplacements principaux, navigation desktop alignée, lint OK, build OK |
+| 2026-04-27 | Nettoyage du logo sans fond | `components/layout/Header.tsx`, `components/layout/Footer.tsx`, `components/sections/HeroSection.tsx`, `public/images/logo/nova-logo-noir-transparent.png`, `NOVA_IMPLEMENTATION_PLAN.md` | Création d’un PNG RGBA réellement transparent pour supprimer le damier visible autour du logo |
+| 2026-04-27 | Ajout du logo dans l’onglet navigateur | `app/layout.tsx`, `app/icon.png`, `app/favicon.ico`, `public/images/logo/nova-favicon.png`, `NOVA_IMPLEMENTATION_PLAN.md` | Icône d’onglet créée à partir de l’emblème Nova, déclarée dans les métadonnées et remplacement de l’icône Next par défaut |
+| 2026-04-27 | Revue de conformité de la base initiale | `README.md`, `TODO.md`, `app/favicon.ico`, `NOVA_IMPLEMENTATION_PLAN.md` | Structure, pages, TODO, favicon, vocabulaire, lint et build revérifiés après reprise de la tâche initiale |
+| 2026-04-27 | Transformation premium de la page d’accueil | `components/sections/`, `components/ui/FeatureCard.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Hero renforcé, storytelling accueil retravaillé, blocs bénéfices/prototype/sécurité clarifiés, rendu navigateur vérifié, lint OK, build OK |
+| 2026-05-03 | Amélioration premium de la page Le dispositif | `app/dispositif/page.tsx`, `components/ui/ProductVisual.tsx`, `components/sections/CTASection.tsx`, `components/ui/Button.tsx`, `app/globals.css`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Page produit structurée en 10 sections, placeholder visuel premium faute d’image prototype réelle, palette harmonisée avec le logo, lint OK, build OK, route `/dispositif` HTTP 200 |
 
 ### Décisions prises
 
@@ -792,11 +799,23 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 | 2026-04-27 | Centraliser les textes et métadonnées dans `data/content.ts` | Préparer une V2 français / anglais sans refondre les pages |
 | 2026-04-27 | Utiliser des tokens de couleur temporaires sobres dans `app/globals.css` | Remplacer facilement la palette dès réception des couleurs exactes du logo |
 | 2026-04-27 | Utiliser une pile de polices locale et un build Webpack pour `npm run build` | Garantir un build reproductible dans l’environnement actuel sans dépendance réseau aux Google Fonts ni contrainte Turbopack |
+| 2026-04-27 | Copier les logos fournis vers `public/images/logo/` avec des noms web propres | Servir les images via des chemins publics stables et éviter les espaces dans les URLs |
+| 2026-04-27 | Utiliser `nova-logo-noir-transparent.png` pour l’affichage du logo | Les fichiers fournis nommés “sans fond” étaient en RGB et affichaient un damier intégré |
+| 2026-04-27 | Utiliser l’emblème seul pour le favicon | Le logo complet avec le texte devient trop peu lisible dans un onglet navigateur |
+| 2026-04-27 | Utiliser le logo Nova comme repère visuel majeur sur le hero d’accueil | Renforcer la présence de marque sans inventer de visuel produit avant réception des images définitives |
+| 2026-05-03 | Ajuster la palette autour de `#101820`, `#2c6f8e`, `#78a7c2` et `#e2f0f6` | Se rapprocher des tons visibles du favicon Nova : noir profond, bleu médical adouci, bleu-gris clair et fond rassurant |
+| 2026-05-03 | Créer un placeholder visuel produit au lieu d’inventer un render | Aucun visuel réel du prototype n’est présent dans `public/images/prototype`, donc la page reste transparente et prête à recevoir les futurs assets |
+
+### Assets utilisés
+
+| Date | Asset | Emplacement | Usage |
+|---|---|---|---|
+| 2026-05-03 | Logo Nova transparent | `public/images/logo/nova-logo-noir-transparent.png` | Repère visuel du placeholder produit sur `/dispositif` |
+| 2026-05-03 | Favicon Nova | `public/images/logo/nova-favicon.png` | Référence visuelle pour harmoniser la palette globale |
 
 ### Points à clarifier
 
 - Couleurs exactes du logo Nova
-- Logo officiel à intégrer
 - Images ou renders définitifs du prototype
 - Texte final de la mission
 - Statut exact du prototype
@@ -804,6 +823,8 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - Coordonnées de contact officielles
 - Présence ou non d’une brochure PDF en V1
 - Domaine de production ou URL publique à utiliser plus tard pour les métadonnées définitives
+- Visuels définitifs à intégrer sur la landing page d’accueil
+- Visuels réels du prototype à intégrer sur la page `/dispositif`
 
 ---
 

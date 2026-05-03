@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { content } from "@/data/content";
@@ -9,7 +10,13 @@ export function Footer() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-[1.3fr_0.8fr_0.9fr]">
           <div className="max-w-xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Nova</p>
+            <Image
+              alt="Nova"
+              className="h-20 w-20 object-contain"
+              height={80}
+              src="/images/logo/nova-logo-noir-transparent.png"
+              width={80}
+            />
             <p className="mt-4 text-base leading-7 text-muted">{content.brand.shortDescription}</p>
           </div>
 

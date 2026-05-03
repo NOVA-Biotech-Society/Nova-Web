@@ -3,9 +3,18 @@ import { Section } from "@/components/ui/Section";
 import { content } from "@/data/content";
 
 const problemPoints = [
-  "Des transitions qui peuvent demander un effort important.",
-  "Un besoin de stabilité et de confiance pendant certains gestes.",
-  "Une attente de solutions respectueuses de la pratique et de la dignité.",
+  {
+    title: "Mouvements sensibles",
+    description: "La descente, la position assise et la remontée peuvent concentrer l’effort ressenti.",
+  },
+  {
+    title: "Besoin de confiance",
+    description: "L’objectif est d’explorer une transition plus stable, sans remplacer le mouvement de la personne.",
+  },
+  {
+    title: "Respect de la pratique",
+    description: "Nova place la dignité, le confort et la discrétion au centre de son approche.",
+  },
 ];
 
 export function ProblemSection() {
@@ -16,20 +25,21 @@ export function ProblemSection() {
       id="probleme"
       title={content.home.problem.title}
     >
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <Card>
-          <div className="space-y-4 text-base leading-8 text-muted">
+      <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+        <div className="max-w-2xl">
+          <div className="space-y-5 text-lg leading-9 text-muted">
             {content.home.problem.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-        </Card>
+          <div className="mt-8 h-px w-24 bg-primary" />
+        </div>
 
-        <div className="space-y-4">
-          {problemPoints.map((item, index) => (
-            <Card key={item}>
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Point {index + 1}</p>
-              <p className="mt-3 text-sm leading-7 text-muted sm:text-base">{item}</p>
+        <div className="grid gap-4">
+          {problemPoints.map((item) => (
+            <Card className="rounded-lg" key={item.title}>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">{item.title}</p>
+              <p className="mt-3 text-sm leading-7 text-muted sm:text-base">{item.description}</p>
             </Card>
           ))}
         </div>

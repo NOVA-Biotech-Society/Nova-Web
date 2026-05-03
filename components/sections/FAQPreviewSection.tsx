@@ -13,7 +13,7 @@ export function FAQPreviewSection() {
       title={content.home.faqPreview.title}
       tone="muted"
     >
-      <div className="space-y-4">
+      <div className="max-w-4xl space-y-4">
         {faqItems.slice(0, 5).map((item) => (
           <FAQItem answer={item.answer} key={item.question} question={item.question} />
         ))}
