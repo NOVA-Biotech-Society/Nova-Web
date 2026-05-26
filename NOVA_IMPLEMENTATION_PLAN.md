@@ -769,7 +769,10 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - [x] Page Le dispositif créée
 - [x] Page Le dispositif améliorée en page produit premium
 - [x] Page Fonctionnement créée
+- [x] Page Fonctionnement améliorée en page explicative premium
+- [x] Page Fonctionnement retravaillée v2 premium (timeline, schéma flow, transparence renforcée)
 - [x] Page Sécurité créée
+- [x] Page Sécurité améliorée en page de confiance premium
 - [x] Page Ressources créée
 - [x] Page À propos créée
 - [x] Page Contact créée
@@ -791,6 +794,9 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 | 2026-04-27 | Revue de conformité de la base initiale | `README.md`, `TODO.md`, `app/favicon.ico`, `NOVA_IMPLEMENTATION_PLAN.md` | Structure, pages, TODO, favicon, vocabulaire, lint et build revérifiés après reprise de la tâche initiale |
 | 2026-04-27 | Transformation premium de la page d’accueil | `components/sections/`, `components/ui/FeatureCard.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Hero renforcé, storytelling accueil retravaillé, blocs bénéfices/prototype/sécurité clarifiés, rendu navigateur vérifié, lint OK, build OK |
 | 2026-05-03 | Amélioration premium de la page Le dispositif | `app/dispositif/page.tsx`, `components/ui/ProductVisual.tsx`, `components/sections/CTASection.tsx`, `components/ui/Button.tsx`, `app/globals.css`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Page produit structurée en 10 sections, placeholder visuel premium faute d’image prototype réelle, palette harmonisée avec le logo, lint OK, build OK, route `/dispositif` HTTP 200 |
+| 2026-05-03 | Amélioration premium de la page Fonctionnement | `app/fonctionnement/page.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Page explicative structurée en 8 sections, hero avec `ProductVisual`, timeline pédagogique, schéma simplifié, limites transparentes, liens vérifiés, lint OK, build OK |
+| 2026-05-26 | Refonte premium v2 de la page Fonctionnement | `app/fonctionnement/page.tsx`, `NOVA_IMPLEMENTATION_PLAN.md` | 8 sections premium : hero explicatif, principe général, timeline horizontale desktop / verticale mobile, schéma flow responsive, transitions ciblées avec numéros, section transparence avec icônes X, prototype en évolution avec lien sécurité, CTA final. Aucun mot interdit, aucune promesse médicale. Lint OK, build OK |
+| 2026-05-26 | Refonte premium de la page Sécurité | `app/securite/page.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | 8 sections premium : hero avec ProductVisual, approche de sécurité (3 cartes), prototype en développement (carte sombre + icônes info), tests progressifs (6 cartes clipboard), limites actuelles (5 cartes warning), avertissement important (carte shield gradient), transparence et prochaines étapes (4 phases + lien ressources), CTA final. Aucun mot interdit, aucune promesse médicale, aucune certification inventée. Lint OK, build OK |
 
 ### Décisions prises
 
@@ -805,6 +811,14 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 | 2026-04-27 | Utiliser le logo Nova comme repère visuel majeur sur le hero d’accueil | Renforcer la présence de marque sans inventer de visuel produit avant réception des images définitives |
 | 2026-05-03 | Ajuster la palette autour de `#101820`, `#2c6f8e`, `#78a7c2` et `#e2f0f6` | Se rapprocher des tons visibles du favicon Nova : noir profond, bleu médical adouci, bleu-gris clair et fond rassurant |
 | 2026-05-03 | Créer un placeholder visuel produit au lieu d’inventer un render | Aucun visuel réel du prototype n’est présent dans `public/images/prototype`, donc la page reste transparente et prête à recevoir les futurs assets |
+| 2026-05-03 | Réutiliser `ProductVisual` sur `/fonctionnement` | Garder une cohérence visuelle avec `/dispositif` sans créer d’image inexistante ni ajouter de détail technique non confirmé |
+| 2026-05-03 | Expliquer le fonctionnement à un niveau général | Respecter l’absence de documentation technique détaillée et éviter d’inventer moteur, capteurs, IA, batterie ou électronique |
+| 2026-05-26 | Ajouter une timeline premium horizontale/verticale responsive sur `/fonctionnement` | Améliorer la lisibilité du parcours en 4 étapes avec un design cohérent `/dispositif` |
+| 2026-05-26 | Ajouter des icônes X visuelles dans la section transparence | Renforcer la clarté de « ce que Nova ne fait pas » avec des repères visuels explicites |
+| 2026-05-26 | Séparer les vues desktop et mobile pour le schéma simplifié | Offrir une orientation horizontale sur desktop (flèches →) et verticale sur mobile (flèches ↓) pour une meilleure UX |
+| 2026-05-26 | Réutiliser `ProductVisual` sur `/securite` | Cohérence visuelle avec les autres pages premium sans inventer de visuel sécurité |
+| 2026-05-26 | Restructurer `data/content.ts` pour le contenu sécurité enrichi | Ajouter approach, prototypeStatus, testing, limits, warning, transparency et finalCta pour alimenter les 8 sections premium |
+| 2026-05-26 | Créer une carte avertissement avec icône shield et gradient | Rendre l'avertissement médical très visible et distinct des autres sections |
 
 ### Assets utilisés
 
@@ -825,6 +839,8 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - Domaine de production ou URL publique à utiliser plus tard pour les métadonnées définitives
 - Visuels définitifs à intégrer sur la landing page d’accueil
 - Visuels réels du prototype à intégrer sur la page `/dispositif`
+- Visuels ou schémas réels du parcours de mouvement à intégrer sur `/fonctionnement`
+- Détails mécaniques exacts du prototype à confirmer avant toute description technique plus précise
 
 ---
 

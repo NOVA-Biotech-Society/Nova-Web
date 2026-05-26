@@ -244,45 +244,208 @@ export const siteContent = {
         },
     },
     fonctionnement: {
-      eyebrow: "Fonctionnement",
-      title: "Un principe simple : accompagner sans remplacer le mouvement",
+      eyebrow: "Prototype en développement",
+      title: "Comment fonctionne Nova ?",
       description:
-        "Nova présente un schéma de fonctionnement pédagogique pour expliquer l’intention du prototype et la séquence des gestes visés.",
-      principle:
-        "Nova ne remplace pas le mouvement de l’utilisateur. Le prototype vise à accompagner le mouvement afin de réduire l’effort ressenti et d’améliorer la confiance pendant certaines transitions.",
-      steps: [
+        "Nova explore une assistance progressive du mouvement pour accompagner certaines transitions de la prière, notamment la descente, la position au sol et la remontée.",
+      visual: {
+        label: "Principe de mouvement",
+        note:
+          "Le fonctionnement reste présenté à un niveau général en attendant les prochains visuels du prototype.",
+      },
+      principle: {
+        title: "Une assistance pensée autour du mouvement réel",
+        description:
+          "Nova ne cherche pas à remplacer le mouvement de l’utilisateur. Le prototype vise à accompagner certaines transitions en apportant une assistance progressive, avec une attention particulière portée au contrôle, à la stabilité et au confort.",
+        cards: [
+          {
+            title: "Accompagner",
+            description:
+              "Le prototype vise à soutenir certaines phases du mouvement sans remplacer l’action de l’utilisateur.",
+          },
+          {
+            title: "Stabiliser",
+            description:
+              "L’objectif est d’explorer une aide qui apporte plus de contrôle pendant les transitions exigeantes.",
+          },
+          {
+            title: "Respecter",
+            description:
+              "Le fonctionnement est pensé autour des gestes spécifiques de la prière et de la dignité de l’utilisateur.",
+          },
+        ],
+      },
+      movementPath: {
+        title: "Un parcours en quatre étapes",
+        description:
+          "Nova se concentre sur les transitions qui sollicitent fortement les genoux pendant la prière.",
+        steps: [
+          {
+            title: "Position debout",
+            description:
+              "L’utilisateur commence le mouvement de manière naturelle.",
+          },
+          {
+            title: "Descente progressive",
+            description:
+              "Le prototype vise à accompagner la flexion et à rendre la transition plus contrôlée.",
+          },
+          {
+            title: "Position au sol",
+            description:
+              "L’objectif est de favoriser une posture plus stable et confortable pendant les moments exigeants.",
+          },
+          {
+            title: "Remontée accompagnée",
+            description:
+              "Le dispositif vise à soutenir progressivement le retour vers la position debout.",
+          },
+        ],
+      },
+      diagram: {
+        title: "Un fonctionnement simple à comprendre",
+        description:
+          "Ce schéma présente le principe général du prototype. Les détails techniques pourront évoluer avec les prochaines itérations et les retours utilisateurs.",
+        steps: [
+          "Intention de mouvement",
+          "Accompagnement mécanique",
+          "Stabilisation",
+          "Transition plus contrôlée",
+        ],
+      },
+      targetedTransitions: {
+        title: "Les transitions ciblées",
+        description:
+          "Le prototype Nova se concentre sur les moments où l’effort au niveau des genoux peut être plus important.",
+        items: [
+          "La descente vers le sol",
+          "La position assise ou au sol",
+          "La transition après la prosternation",
+          "La remontée vers la position debout",
+        ],
+      },
+      exclusions: {
+        title: "Ce que Nova ne prétend pas faire",
+        description:
+          "Nova est un prototype en développement. Il ne remplace pas un avis médical, ne garantit pas une adaptation à chaque situation et n’est pas présenté comme une solution certifiée sur le plan médical.",
+        points: [
+          "Ne remplace pas un professionnel de santé",
+          "Ne garantit pas une adaptation à tous les utilisateurs",
+          "N’est pas commercialisé pour le moment",
+          "Doit encore être testé et amélioré",
+        ],
+      },
+      evolution: {
+        title: "Un fonctionnement amené à évoluer",
+        description:
+          "Le prototype Nova est encore en phase de développement. Les choix mécaniques, ergonomiques et d’ajustement pourront évoluer avec les tests, les retours utilisateurs et les prochaines itérations du projet.",
+        steps: [
+          "Comprendre les besoins",
+          "Tester le prototype",
+          "Améliorer l’expérience utilisateur",
+        ],
+      },
+      finalCta: {
+        title: "Vous voulez comprendre Nova plus en détail ?",
+        description:
+          "Contactez l’équipe pour poser une question, discuter du prototype ou partager un besoin spécifique.",
+      },
+      legacySteps: [
         "L’utilisateur se prépare au mouvement.",
         "Le dispositif accompagne progressivement la descente.",
         "Il aide à maintenir une posture plus stable.",
         "Il accompagne la remontée.",
       ],
-      diagram:
-        "Intention de mouvement → Accompagnement mécanique → Stabilisation → Transition plus contrôlée",
       limitations:
         "La V1 ne présente pas encore de paramètres techniques détaillés ni de démonstration réelle. Le fonctionnement reste volontairement expliqué à un niveau général.",
     },
     securite: {
-      eyebrow: "Sécurité",
-      title: "La prudence fait partie intégrante du projet",
+      eyebrow: "Prototype en développement",
+      title: "Sécurité et transparence",
       description:
-        "La communication du site pose clairement les limites du prototype, les validations encore à prévoir et le cadre d’utilisation à ne pas extrapoler.",
-      priorities: [
-        "Présenter Nova comme un prototype en développement.",
-        "Éviter toute formulation de promesse médicale ou de validation clinique.",
-        "Rendre visibles les limites actuelles et les validations encore nécessaires.",
-      ],
-      validations: [
-        "Définition du cadre d’usage précis.",
-        "Documentation des conditions d’utilisation à venir.",
-        "Structuration des étapes de test et de revue avant toute diffusion plus large.",
-      ],
-      limits: [
-        "Le prototype n’est pas commercialisé.",
-        "Les informations disponibles restent générales et évolutives.",
-        "Aucune adaptation universelle ne peut être affirmée à ce stade.",
-      ],
-      transparency:
-        "La V1 privilégie la clarté : ce qui est connu est présenté, ce qui reste à confirmer est explicitement signalé.",
+        "Nova est développé avec une approche prudente : comprendre les besoins réels, tester progressivement le prototype et communiquer clairement ses limites.",
+      visual: {
+        label: "Approche sécurité",
+        note: "La sécurité du prototype est présentée à un niveau général en attendant les prochaines validations.",
+      },
+      approach: {
+        title: "Une approche centrée sur l\u0027utilisateur",
+        description:
+          "La sécurité commence par une compréhension précise des besoins, des contraintes et des limites du prototype. Nova adopte une démarche progressive afin d\u0027améliorer la solution étape par étape, sans présenter le prototype comme un produit finalisé.",
+        cards: [
+          {
+            title: "Comprendre les besoins",
+            description: "Identifier les mouvements difficiles et les situations d\u0027usage réelles.",
+          },
+          {
+            title: "Tester progressivement",
+            description:
+              "Observer le comportement du prototype et améliorer son usage au fil des itérations.",
+          },
+          {
+            title: "Communiquer clairement",
+            description: "Présenter les capacités et les limites du prototype avec transparence.",
+          },
+        ],
+      },
+      prototypeStatus: {
+        title: "Un prototype, pas un produit finalisé",
+        description:
+          "Nova est actuellement en phase de développement. Le dispositif n\u0027est pas commercialisé et ses caractéristiques peuvent encore évoluer selon les tests, les retours utilisateurs et les choix techniques futurs.",
+        points: [
+          "Non commercialisé pour le moment",
+          "Conception encore évolutive",
+          "Tests utilisateurs à prévoir",
+          "Informations susceptibles d\u0027évoluer",
+        ],
+      },
+      testing: {
+        title: "Ce qui doit être évalué avec prudence",
+        description:
+          "Ces éléments doivent être observés et améliorés progressivement avant toute mise à disposition plus large.",
+        items: [
+          "Stabilité pendant les transitions",
+          "Confort d\u0027utilisation",
+          "Ajustement à différents utilisateurs",
+          "Facilité de mise en place",
+          "Accompagnement de la descente",
+          "Accompagnement de la remontée",
+        ],
+      },
+      limits: {
+        title: "Limites actuelles du prototype",
+        description:
+          "À ce stade, Nova doit être présenté avec prudence. Le prototype permet d\u0027explorer une solution d\u0027assistance au mouvement, mais il ne doit pas être considéré comme une solution finalisée ou adaptée à chaque situation.",
+        points: [
+          "Prototype encore en développement",
+          "Usage final à confirmer",
+          "Performances à tester",
+          "Adaptation à chaque utilisateur non garantie",
+          "Accompagnement professionnel recommandé en cas de situation particulière",
+        ],
+      },
+      warning: {
+        title: "Information importante",
+        text: "Nova est actuellement un prototype en développement. Les informations présentées sur ce site ne constituent pas un avis médical et ne remplacent pas l\u0027accompagnement d\u0027un professionnel de santé.",
+        extra:
+          "En cas de douleur, blessure, limitation importante ou situation médicale particulière, il est recommandé de consulter un professionnel qualifié avant d\u0027utiliser une solution d\u0027assistance au mouvement.",
+      },
+      transparency: {
+        title: "Construire avec transparence",
+        description:
+          "L\u0027objectif de Nova est de continuer à améliorer le prototype en documentant clairement les avancées, les limites et les prochaines étapes du développement.",
+        steps: [
+          "Collecter les besoins",
+          "Améliorer le prototype",
+          "Organiser des retours utilisateurs",
+          "Préparer les prochaines validations",
+        ],
+      },
+      finalCta: {
+        title: "Vous avez une question sur la sécurité ou l\u0027usage du prototype ?",
+        description:
+          "Contactez l\u0027équipe Nova pour obtenir plus d\u0027informations, partager un besoin ou discuter d\u0027une collaboration.",
+      },
     },
     ressources: {
       eyebrow: "Ressources",
