@@ -448,15 +448,100 @@ export const siteContent = {
       },
     },
     ressources: {
-      eyebrow: "Ressources",
-      title: "Les supports Nova seront ajoutés progressivement",
+      eyebrow: "Ressources en préparation",
+      title: "Ressources Nova",
       description:
-        "Cette première version prépare les emplacements pour la documentation, les visuels et la démonstration du prototype.",
-      items: [
-        "Brochure bientôt disponible",
-        "Fiche technique bientôt disponible",
-        "Vidéo de démonstration bientôt disponible",
+        "Retrouvez les documents, supports de présentation et informations utiles pour mieux comprendre le prototype Nova et son état d\u0027avancement.",
+      visual: {
+        label: "Centre de ressources",
+        note: "Les supports seront ajoutés progressivement à mesure que le projet avance.",
+      },
+      documents: {
+        title: "Documents de présentation",
+        description:
+          "Les documents officiels de Nova seront ajoutés progressivement afin de présenter clairement le prototype, son fonctionnement, ses limites et son évolution.",
+        items: [
+          {
+            title: "Brochure Nova",
+            status: "Bientôt disponible",
+            description:
+              "Un support synthétique pour présenter la mission, le prototype et les objectifs du projet.",
+          },
+          {
+            title: "Fiche d\u0027information",
+            status: "Bientôt disponible",
+            description:
+              "Un document destiné à expliquer les éléments clés du dispositif et son état d\u0027avancement.",
+          },
+          {
+            title: "Présentation du projet",
+            status: "Bientôt disponible",
+            description:
+              "Un support destiné aux partenaires, mentors, incubateurs ou personnes souhaitant mieux comprendre Nova.",
+          },
+        ],
+      },
+      visuals: {
+        title: "Visuels et démonstrations",
+        description:
+          "Les visuels du prototype, rendus et vidéos de démonstration seront intégrés au site lorsque les supports définitifs seront disponibles.",
+        items: [
+          {
+            title: "Images du prototype",
+            status: "À venir",
+            description: "Photos et visuels du prototype en cours de préparation.",
+          },
+          {
+            title: "Rendus ou maquettes",
+            status: "À venir",
+            description: "Représentations visuelles du concept et de la solution envisagée.",
+          },
+          {
+            title: "Vidéo de démonstration",
+            status: "À venir",
+            description:
+              "Une démonstration visuelle du prototype sera ajoutée lorsque le support sera disponible.",
+          },
+        ],
+      },
+      partners: {
+        title: "Pour partenaires, mentors et incubateurs",
+        description:
+          "Nova peut partager des informations plus détaillées avec les personnes ou organisations intéressées par le développement du projet, l\u0027accompagnement entrepreneurial ou une collaboration.",
+        items: [
+          "Comprendre la mission",
+          "Découvrir le prototype",
+          "Discuter des besoins utilisateurs",
+          "Explorer une collaboration",
+        ],
+      },
+      faq: [
+        {
+          question: "Les documents sont-ils déjà disponibles ?",
+          answer:
+            "Les supports officiels sont en préparation et seront ajoutés progressivement.",
+        },
+        {
+          question: "Peut-on demander plus d\u0027informations sur Nova ?",
+          answer:
+            "Oui, l\u0027équipe peut être contactée pour répondre à une question ou discuter du projet.",
+        },
+        {
+          question: "Les visuels du prototype sont-ils définitifs ?",
+          answer:
+            "Les visuels pourront évoluer avec les prochaines itérations du prototype.",
+        },
+        {
+          question: "Les ressources sont-elles destinées aux partenaires ?",
+          answer:
+            "Certaines ressources seront pensées pour les partenaires, mentors, incubateurs et personnes souhaitant mieux comprendre le projet.",
+        },
       ],
+      finalCta: {
+        title: "Vous souhaitez recevoir plus d\u0027informations ?",
+        description:
+          "Contactez l\u0027équipe Nova pour poser une question, demander un support de présentation ou discuter d\u0027une collaboration.",
+      },
     },
     aPropos: {
       eyebrow: "À propos",

@@ -774,6 +774,7 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - [x] Page Sécurité créée
 - [x] Page Sécurité améliorée en page de confiance premium
 - [x] Page Ressources créée
+- [x] Page Ressources réparée et améliorée en page premium
 - [x] Page À propos créée
 - [x] Page Contact créée
 - [x] FAQ créée
@@ -797,6 +798,7 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 | 2026-05-03 | Amélioration premium de la page Fonctionnement | `app/fonctionnement/page.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Page explicative structurée en 8 sections, hero avec `ProductVisual`, timeline pédagogique, schéma simplifié, limites transparentes, liens vérifiés, lint OK, build OK |
 | 2026-05-26 | Refonte premium v2 de la page Fonctionnement | `app/fonctionnement/page.tsx`, `NOVA_IMPLEMENTATION_PLAN.md` | 8 sections premium : hero explicatif, principe général, timeline horizontale desktop / verticale mobile, schéma flow responsive, transitions ciblées avec numéros, section transparence avec icônes X, prototype en évolution avec lien sécurité, CTA final. Aucun mot interdit, aucune promesse médicale. Lint OK, build OK |
 | 2026-05-26 | Refonte premium de la page Sécurité | `app/securite/page.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | 8 sections premium : hero avec ProductVisual, approche de sécurité (3 cartes), prototype en développement (carte sombre + icônes info), tests progressifs (6 cartes clipboard), limites actuelles (5 cartes warning), avertissement important (carte shield gradient), transparence et prochaines étapes (4 phases + lien ressources), CTA final. Aucun mot interdit, aucune promesse médicale, aucune certification inventée. Lint OK, build OK |
+| 2026-05-26 | Réparation et refonte premium de la page Ressources | `app/ressources/page.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Page `/ressources` reconstruite en 6 sections : hero premium avec `ProductVisual`, documents avec badges + boutons désactivés, visuels en placeholders premium, ressources partenaires, FAQ courte et CTA final propre. Aucun lien mort vers un fichier absent, aucun mot interdit, aucune promesse médicale. `npm run lint` OK, `npm run build` OK, route `/ressources` générée avec succès |
 
 ### Décisions prises
 
@@ -819,6 +821,8 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 | 2026-05-26 | Réutiliser `ProductVisual` sur `/securite` | Cohérence visuelle avec les autres pages premium sans inventer de visuel sécurité |
 | 2026-05-26 | Restructurer `data/content.ts` pour le contenu sécurité enrichi | Ajouter approach, prototypeStatus, testing, limits, warning, transparency et finalCta pour alimenter les 8 sections premium |
 | 2026-05-26 | Créer une carte avertissement avec icône shield et gradient | Rendre l'avertissement médical très visible et distinct des autres sections |
+| 2026-05-26 | Garder `/ressources` sans liens de téléchargement tant que `public/documents` et `public/images/prototype` sont vides | Éviter tout faux lien et afficher des placeholders transparents jusqu’à réception des supports réels |
+| 2026-05-26 | Restructurer `content.ressources` autour de `visual`, `documents`, `visuals`, `partners`, `faq` et `finalCta` | Alimenter proprement la page premium `/ressources` sans duplication ni reliquat du code interrompu |
 
 ### Assets utilisés
 
@@ -841,6 +845,8 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - Visuels réels du prototype à intégrer sur la page `/dispositif`
 - Visuels ou schémas réels du parcours de mouvement à intégrer sur `/fonctionnement`
 - Détails mécaniques exacts du prototype à confirmer avant toute description technique plus précise
+- Documents publics à intégrer sur `/ressources` : brochure Nova, fiche d’information, présentation du projet
+- Médias publics à intégrer sur `/ressources` : images prototype, rendus ou maquettes, vidéo de démonstration
 
 ---
 
