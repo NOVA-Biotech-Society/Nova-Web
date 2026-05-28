@@ -1,5 +1,6 @@
 - [x] Ajouter logo officiel Nova
-- [ ] Ajouter couleurs exactes du logo dans Tailwind
+- [x] Faire audit final global V1 avant présentation
+- [ ] Confirmer les couleurs exactes du logo si une charte finale est fournie
 - [ ] Ajouter images réelles du prototype
 - [ ] Ajouter vidéo de démonstration
 - [ ] Ajouter brochure PDF
@@ -9,5 +10,5 @@
 - [ ] Ajouter politique de confidentialité finale
 - [ ] Ajouter mentions légales
 - [ ] Ajouter analytics privacy-friendly
-- [ ] Faire audit accessibilité
+- [ ] Faire audit accessibilité automatisé complet avant mise en production
 - [ ] Faire revue juridique des formulations liées à la santé

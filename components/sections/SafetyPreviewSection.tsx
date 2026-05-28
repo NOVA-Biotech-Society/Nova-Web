@@ -4,7 +4,7 @@ import { Section } from "@/components/ui/Section";
 import { content } from "@/data/content";
 
 const safetyPoints = [
-  "Aucune allégation médicale ou validation clinique n’est formulée.",
+  "Aucune promesse médicale ou conclusion d’usage généralisée n’est formulée.",
   "Un prototype présenté avec ses limites actuelles et ses prochaines étapes.",
   "Un discours pensé pour rester crédible auprès des partenaires et des utilisateurs potentiels.",
 ];

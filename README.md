@@ -1,10 +1,12 @@
 # Nova Web
 
-Base initiale du site web Nova.
+Site web de présentation V1 du projet Nova.
 
 ## Objectif
 
 Présenter Nova comme un prototype de dispositif d’assistance au mouvement conçu pour accompagner certains gestes de la prière avec confort, stabilité et dignité.
+
+Le site reste volontairement prudent : Nova n’est pas commercialisé pour le moment, les supports réels sont à venir et les informations publiées ne remplacent pas l’avis d’un professionnel de santé.
 
 ## Stack
 
@@ -55,7 +57,9 @@ data/
   content.ts
 
 public/
-  images/
+  images/logo/
+  images/prototype/
+  images/team/
   documents/
 ```
 
@@ -69,17 +73,30 @@ public/
 - `/a-propos`
 - `/contact`
 
+## État V1
+
+- Site en français uniquement
+- Pages principales premium disponibles
+- Logo et favicon intégrés
+- `ProductVisual` utilisé comme placeholder tant que les visuels réels du prototype ne sont pas fournis
+- Formulaire de contact simulé côté client, sans appel backend
+- Adresse de contact officielle indiquée comme à confirmer
+- Documents, vidéos et visuels prototype réels non disponibles
+
 ## Règles de vocabulaire
 
 - Site en français uniquement pour la V1
 - Utiliser “dispositif d’assistance au mouvement”, “prototype”, “accompagnement”, “confort”, “stabilité”, “dignité”, “confiance”
 - Ne pas utiliser le mot interdit défini dans `NOVA_IMPLEMENTATION_PLAN.md`
 - Ne pas faire de promesse médicale
-- Ne pas formuler d’allégation thérapeutique ou de validation clinique
+- Ne pas formuler d’allégation de santé ou de résultat généralisable
+- Présenter clairement les limites actuelles du prototype
 
 ## Prochaines étapes
 
-- Ajouter les couleurs exactes du logo
 - Ajouter les visuels réels du prototype
+- Ajouter une brochure et une fiche d’information quand elles seront disponibles
 - Connecter le formulaire à un canal de contact réel
 - Préparer la V2 français / anglais
+- Ajouter les mentions légales et la politique de confidentialité finales
+- Prévoir une revue juridique des formulations liées à la santé

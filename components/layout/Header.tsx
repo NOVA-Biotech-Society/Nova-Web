@@ -10,7 +10,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/92 backdrop-blur-xl">
       <Container className="relative max-w-7xl">
         <div className="flex h-20 items-center justify-between gap-6">
-          <Link className="flex min-w-fit items-center gap-3" href="/">
+          <Link className="flex min-w-fit items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30" href="/">
             <Image
               alt="Nova"
               className="h-14 w-14 object-contain"
@@ -30,7 +30,7 @@ export function Header() {
               {navigationItems.map((item) => (
                 <li key={item.href}>
                   <Link
-                    className="block whitespace-nowrap rounded-full px-3 py-2 text-center text-sm font-medium leading-none text-foreground/90 hover:bg-surface hover:text-primary xl:px-4"
+                    className="block whitespace-nowrap rounded-full px-3 py-2 text-center text-sm font-medium leading-none text-foreground/90 hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 xl:px-4"
                     href={item.href}
                   >
                     {item.label}

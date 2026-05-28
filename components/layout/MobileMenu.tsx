@@ -11,11 +11,11 @@ export function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         aria-controls="mobile-navigation"
         aria-expanded={isOpen}
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-sm"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
         onClick={() => setIsOpen((current) => !current)}
         type="button"
       >
@@ -39,6 +39,7 @@ export function MobileMenu() {
                         className={[
                           "block rounded-2xl px-4 py-3 text-sm font-medium",
                           isActive ? "bg-primary/8 text-primary" : "text-foreground hover:bg-surface-alt/80",
+                          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
                         ].join(" ")}
                         href={item.href}
                         onClick={() => setIsOpen(false)}

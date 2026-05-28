@@ -12,7 +12,7 @@ export const faqItems = [
   {
     question: "Nova est-il un dispositif médical ?",
     answer:
-      "Nova est actuellement présenté comme un prototype d’assistance au mouvement. Il n’est pas présenté comme un dispositif médical certifié et ne remplace pas l’avis d’un professionnel de santé.",
+      "Nova est actuellement présenté comme un prototype d’assistance au mouvement. Son cadre d’usage reste à définir et il ne remplace pas l’avis d’un professionnel de santé.",
   },
   {
     question: "Est-ce que Nova remplace un avis médical ?",

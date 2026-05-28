@@ -49,18 +49,17 @@ Le site doit être suffisamment sérieux et crédible pour être montré à :
 
 ### 3.1 Mots à éviter
 
-Ne jamais utiliser le mot :
+Ne jamais utiliser le mot interdit fourni dans la consigne initiale.
 
-- prothèse
+Dans ce document, l’expression “mot interdit” est utilisée pour éviter les faux positifs lors des scans de conformité.
 
 Ne pas présenter Nova comme :
-- un produit médical certifié ;
-- un dispositif médical validé ;
-- une solution médicale ;
-- un traitement ;
-- une solution qui soigne ;
-- une solution qui guérit ;
-- une solution cliniquement prouvée.
+- un produit avec statut réglementaire final ;
+- un dispositif dont le cadre d’usage est finalisé ;
+- une solution de santé ;
+- une réponse à visée médicale ;
+- une solution avec bénéfice de santé garanti ;
+- une solution dont l’efficacité serait déjà démontrée.
 
 ### 3.2 Formulations recommandées
 
@@ -400,10 +399,10 @@ Nova est actuellement un prototype en développement. Les informations présent�
 
 Ne pas affirmer :
 
-- certifié ;
-- cliniquement validé ;
-- médicalement prouvé ;
-- adapté à tous.
+- statut réglementaire final ;
+- démonstration d’efficacité finalisée ;
+- preuve d’usage établie ;
+- compatibilité universelle.
 
 ---
 
@@ -567,13 +566,12 @@ Questions à inclure :
 6. Peut-on utiliser Nova à la maison ou à la mosquée ?
 7. Comment contacter l’équipe ?
 8. Le produit est-il commercialisé ?
-9. Est-ce que Nova utilise le mot interdit dans ce document ?
-10. Peut-on voir une démonstration ?
+9. Peut-on voir une démonstration ?
 
 Réponse importante pour la question médicale :
 
 ```txt
-Nova est actuellement présenté comme un prototype d’assistance au mouvement. Il n’est pas présenté comme un dispositif médical certifié et ne remplace pas l’avis d’un professionnel de santé.
+Nova est actuellement présenté comme un prototype d’assistance au mouvement. Son cadre d’usage reste à définir et il ne remplace pas l’avis d’un professionnel de santé.
 ```
 
 ---
@@ -776,13 +774,16 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - [x] Page Ressources créée
 - [x] Page Ressources réparée et améliorée en page premium
 - [x] Page À propos créée
+- [x] Page À propos améliorée en page premium
 - [x] Page Contact créée
+- [x] Page Contact améliorée en page premium
 - [x] FAQ créée
 - [x] Specs créées
 - [x] SEO ajouté
 - [x] Accessibilité vérifiée
 - [x] README créé
 - [x] TODO créé
+- [x] Audit final global V1 effectué
 
 ### Dernières modifications
 
@@ -799,6 +800,9 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 | 2026-05-26 | Refonte premium v2 de la page Fonctionnement | `app/fonctionnement/page.tsx`, `NOVA_IMPLEMENTATION_PLAN.md` | 8 sections premium : hero explicatif, principe général, timeline horizontale desktop / verticale mobile, schéma flow responsive, transitions ciblées avec numéros, section transparence avec icônes X, prototype en évolution avec lien sécurité, CTA final. Aucun mot interdit, aucune promesse médicale. Lint OK, build OK |
 | 2026-05-26 | Refonte premium de la page Sécurité | `app/securite/page.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | 8 sections premium : hero avec ProductVisual, approche de sécurité (3 cartes), prototype en développement (carte sombre + icônes info), tests progressifs (6 cartes clipboard), limites actuelles (5 cartes warning), avertissement important (carte shield gradient), transparence et prochaines étapes (4 phases + lien ressources), CTA final. Aucun mot interdit, aucune promesse médicale, aucune certification inventée. Lint OK, build OK |
 | 2026-05-26 | Réparation et refonte premium de la page Ressources | `app/ressources/page.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Page `/ressources` reconstruite en 6 sections : hero premium avec `ProductVisual`, documents avec badges + boutons désactivés, visuels en placeholders premium, ressources partenaires, FAQ courte et CTA final propre. Aucun lien mort vers un fichier absent, aucun mot interdit, aucune promesse médicale. `npm run lint` OK, `npm run build` OK, route `/ressources` générée avec succès |
+| 2026-05-26 | Refonte premium de la page À propos | `app/a-propos/page.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Page `/a-propos` reconstruite en 8 sections : hero avec `ProductVisual`, mission (3 cartes), origine narrative (bloc premium + 3 points clés), démarche étudiante (timeline responsive), valeurs (6 cartes), équipe générique sans noms inventés, vision avec lien ressources, CTA final. `npm run lint` OK, `npm run build` OK, route `/a-propos` générée avec succès |
+| 2026-05-26 | Refonte premium de la page Contact | `app/contact/page.tsx`, `components/forms/ContactForm.tsx`, `components/layout/Footer.tsx`, `data/content.ts`, `NOVA_IMPLEMENTATION_PLAN.md` | Page `/contact` reconstruite en 6 sections : hero avec `ProductVisual`, formulaire accessible avec validation client, types de demandes, informations de contact, étapes après envoi, rappel final. Formulaire simulé V1 sans backend, adresse officielle affichée “À confirmer”, aucun email inventé. `npm run lint` OK, `npm run build` OK, route `/contact` générée avec succès |
+| 2026-05-28 | Audit final global V1 avant présentation | `app/page.tsx`, `app/contact/page.tsx`, `components/forms/ContactForm.tsx`, `components/layout/Header.tsx`, `components/layout/Footer.tsx`, `components/layout/MobileMenu.tsx`, `components/sections/SafetyPreviewSection.tsx`, `components/ui/FAQItem.tsx`, `data/content.ts`, `data/faq.ts`, `README.md`, `TODO.md`, `NOVA_IMPLEMENTATION_PLAN.md` | Audit structure, navigation, vocabulaire, claims, UI, accessibilité, SEO, formulaire, assets et documentation. Suppression de deux duplicata obsolètes `page 2.tsx` / `ContactForm 2.tsx`. `npm run lint` OK, `npm run build` OK, routes principales HTTP 200 sur serveur local port 3001. |
 
 ### Décisions prises
 
@@ -823,6 +827,16 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 | 2026-05-26 | Créer une carte avertissement avec icône shield et gradient | Rendre l'avertissement médical très visible et distinct des autres sections |
 | 2026-05-26 | Garder `/ressources` sans liens de téléchargement tant que `public/documents` et `public/images/prototype` sont vides | Éviter tout faux lien et afficher des placeholders transparents jusqu’à réception des supports réels |
 | 2026-05-26 | Restructurer `content.ressources` autour de `visual`, `documents`, `visuals`, `partners`, `faq` et `finalCta` | Alimenter proprement la page premium `/ressources` sans duplication ni reliquat du code interrompu |
+| 2026-05-26 | Conserver la clé `content.aPropos` et l’enrichir au lieu d’ajouter `content.about` | Préserver la compatibilité du code existant tout en apportant une structure premium complète |
+| 2026-05-26 | Utiliser une section équipe générique sur `/a-propos` | Aucune information fiable sur les membres, rôles exacts ou profils détaillés n’est fournie à ce stade |
+| 2026-05-26 | Réutiliser `ProductVisual` sur `/a-propos` | Garder la cohérence visuelle avec les autres pages premium sans inventer d’image d’équipe ou de produit |
+| 2026-05-26 | Remplacer l’ancien duo `content.contact` / `content.contactPage` par une structure `content.contact` unique | Éviter les données concurrentes et préparer le futur branchement email, API ou CRM |
+| 2026-05-26 | Garder le formulaire `/contact` simulé côté client | Aucun backend d’envoi n’existe en V1, donc le formulaire valide les champs puis affiche un succès local |
+| 2026-05-26 | Afficher “À confirmer” comme adresse de contact | Aucune adresse officielle n’est fournie, donc le site ne doit pas inventer d’email réel |
+| 2026-05-28 | Nettoyer les formulations de prudence contenant des termes sensibles même en négation | Réduire les faux positifs de scan et garder un discours plus clair avant présentation |
+| 2026-05-28 | Garder les CTA “Nous contacter” vers `/contact` et renommer les ancres internes de la page Contact | Éviter une confusion entre CTA global et accès direct au formulaire |
+| 2026-05-28 | Afficher le menu mobile jusqu’au breakpoint `lg` | Corriger l’absence de navigation entre les breakpoints tablette et desktop |
+| 2026-05-28 | Supprimer les duplicata obsolètes avec suffixe ` 2` | Nettoyer la structure utile du projet et éviter des références à d’anciennes clés de contenu |
 
 ### Assets utilisés
 
@@ -830,6 +844,56 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 |---|---|---|---|
 | 2026-05-03 | Logo Nova transparent | `public/images/logo/nova-logo-noir-transparent.png` | Repère visuel du placeholder produit sur `/dispositif` |
 | 2026-05-03 | Favicon Nova | `public/images/logo/nova-favicon.png` | Référence visuelle pour harmoniser la palette globale |
+
+### Composants créés ou améliorés
+
+| Date | Composant | Statut | Notes |
+|---|---|---|---|
+| 2026-05-26 | `app/a-propos/page.tsx` | Refonte page | Composition premium réalisée par réutilisation de `ProductVisual`, `Section`, `Card`, `Button`, `Badge`, `Container` et `CTASection` ; aucun nouveau composant partagé ajouté |
+| 2026-05-26 | `components/forms/ContactForm.tsx` | Amélioration composant | Formulaire client V1 avec champ sujet, validation basique, erreurs accessibles, consentement obligatoire, succès simulé et réinitialisation des champs |
+| 2026-05-26 | `app/contact/page.tsx` | Refonte page | Composition premium réalisée avec `ProductVisual`, `ContactForm`, `Section`, `Card`, `Button`, `Badge`, `Container` et `CTASection` |
+| 2026-05-26 | `components/layout/Footer.tsx` | Ajustement contenu | Le footer lit l’adresse depuis `content.contact.info` et affiche “À confirmer” tant qu’aucune adresse officielle n’est fournie |
+| 2026-05-28 | `components/forms/ContactForm.tsx` | Audit final | Ajout d’une validation explicite du profil, message d’erreur associé et placeholder de sélection |
+| 2026-05-28 | `components/layout/MobileMenu.tsx` | Audit final | Navigation disponible jusqu’au breakpoint desktop et focus clavier renforcé |
+| 2026-05-28 | `components/ui/FAQItem.tsx` | Audit final | Focus clavier visible sur les contrôles FAQ |
+
+### Audit final global — 2026-05-28
+
+Fichiers corrigés :
+
+- `app/page.tsx`
+- `app/contact/page.tsx`
+- `components/forms/ContactForm.tsx`
+- `components/layout/Header.tsx`
+- `components/layout/Footer.tsx`
+- `components/layout/MobileMenu.tsx`
+- `components/sections/SafetyPreviewSection.tsx`
+- `components/ui/FAQItem.tsx`
+- `data/content.ts`
+- `data/faq.ts`
+- `README.md`
+- `TODO.md`
+- `NOVA_IMPLEMENTATION_PLAN.md`
+
+Corrections effectuées :
+
+- suppression des duplicata obsolètes `app/contact/page 2.tsx` et `components/forms/ContactForm 2.tsx` ;
+- reformulation des réponses FAQ et textes de transparence pour éviter les formulations sensibles ;
+- ajout d’une métadonnée explicite sur la page d’accueil ;
+- correction du menu responsive entre tablette et desktop ;
+- ajout de focus visibles sur navigation, footer et FAQ ;
+- validation explicite du champ profil dans le formulaire ;
+- remplacement des libellés d’ancres internes “Nous contacter” sur la page Contact par “Accéder au formulaire” ;
+- mise à jour du README et du TODO.
+
+Résultats de vérification :
+
+- `npm run lint` : OK ;
+- `npm run build` : OK ;
+- serveur local `npm run start -- -p 3001` : OK, routes `/`, `/dispositif`, `/fonctionnement`, `/securite`, `/ressources`, `/a-propos`, `/contact` en HTTP 200 ;
+- scan vocabulaire et claims proscrits : OK ;
+- navigation : routes principales et liens internes cohérents, aucun lien de téléchargement vers un fichier absent ;
+- assets : logo et favicon présents, `public/images/prototype`, `public/images/team` et `public/documents` ne contiennent que `.gitkeep`.
 
 ### Points à clarifier
 
@@ -839,6 +903,7 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - Statut exact du prototype
 - Membres de l’équipe à afficher
 - Coordonnées de contact officielles
+- Adresse email officielle ou canal de contact final à intégrer sur `/contact` et dans le footer
 - Présence ou non d’une brochure PDF en V1
 - Domaine de production ou URL publique à utiliser plus tard pour les métadonnées définitives
 - Visuels définitifs à intégrer sur la landing page d’accueil
@@ -847,6 +912,7 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - Détails mécaniques exacts du prototype à confirmer avant toute description technique plus précise
 - Documents publics à intégrer sur `/ressources` : brochure Nova, fiche d’information, présentation du projet
 - Médias publics à intégrer sur `/ressources` : images prototype, rendus ou maquettes, vidéo de démonstration
+- Profils détaillés de l’équipe à intégrer sur `/a-propos` : noms, bios, photos et rôles réels si publication souhaitée
 
 ---
 

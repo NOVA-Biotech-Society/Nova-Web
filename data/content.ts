@@ -22,15 +22,102 @@ export const siteContent = {
       secondaryFunctioning: "Comprendre le fonctionnement",
     },
     contact: {
-      email: "contact@nova-placeholder.fr",
-      location: "Coordonnées officielles à confirmer",
-      responseTime: "Réponse de l’équipe sous réserve de disponibilité du prototype.",
+      eyebrow: "Contact",
+      title: "Échanger avec l’équipe Nova",
+      description:
+        "Vous souhaitez poser une question, partager un besoin ou discuter d’une collaboration autour du prototype Nova ? Contactez-nous simplement via le formulaire.",
+      visual: {
+        label: "Contact Nova",
+        note:
+          "Le formulaire est simulé pour la V1 et pourra être relié plus tard à un service d’envoi ou à un CRM.",
+      },
+      form: {
+        title: "Envoyer une demande",
+        description:
+          "Décrivez votre demande en quelques mots. L’équipe Nova pourra ensuite vous répondre avec plus de contexte.",
+        consent:
+          "J’accepte que Nova utilise les informations transmises pour répondre à ma demande.",
+        submitLabel: "Envoyer ma demande",
+        pendingLabel: "Préparation en cours...",
+        successTitle: "Votre message a bien été préparé.",
+        successDescription:
+          "Merci pour votre intérêt. Dans une future version, ce formulaire sera relié à un service d’envoi ou à un CRM.",
+        profileOptions: [
+          "Utilisateur potentiel",
+          "Proche / aidant",
+          "Professionnel",
+          "Partenaire",
+          "Autre",
+        ],
+      },
+      requestTypes: {
+        title: "Pour quelles demandes ?",
+        description:
+          "Le formulaire peut être utilisé pour différents types d’échanges autour du projet.",
+        items: [
+          {
+            title: "Question sur le prototype",
+            description:
+              "Comprendre le fonctionnement général, l’état d’avancement ou les limites actuelles.",
+          },
+          {
+            title: "Besoin utilisateur",
+            description:
+              "Partager une situation, une difficulté ou un retour pouvant aider à mieux orienter le développement.",
+          },
+          {
+            title: "Partenariat ou mentorat",
+            description:
+              "Discuter d’un accompagnement, d’une collaboration ou d’une opportunité pour faire avancer Nova.",
+          },
+          {
+            title: "Ressources et présentation",
+            description:
+              "Demander des informations, supports ou documents lorsque ceux-ci seront disponibles.",
+          },
+        ],
+      },
+      info: {
+        title: "Informations",
+        description:
+          "Nova est actuellement un projet étudiant au stade de prototype. Les informations de contact officielles pourront être précisées avec l’évolution du projet.",
+        items: [
+          {
+            label: "Statut du projet",
+            value: "Prototype en développement",
+          },
+          {
+            label: "Disponibilité",
+            value: "Non commercialisé pour le moment",
+          },
+          {
+            label: "Adresse de contact",
+            value: "À confirmer",
+          },
+        ],
+      },
+      nextSteps: {
+        title: "Après l’envoi",
+        items: [
+          "Votre demande est prise en compte dans le cadre du projet.",
+          "L’équipe peut vous recontacter si des précisions sont nécessaires.",
+          "Les demandes liées à la sécurité ou à l’usage seront traitées avec prudence.",
+        ],
+      },
+      finalNote:
+        "Nova ne remplace pas un avis médical. En cas de douleur, blessure ou limitation importante, il est recommandé de consulter un professionnel qualifié.",
+      finalCta: {
+        title: "Vous souhaitez mieux comprendre Nova avant d’écrire ?",
+        description:
+          "Vous pouvez consulter la présentation du dispositif ou contacter l’équipe directement depuis cette page.",
+        secondaryLabel: "Découvrir le dispositif",
+      },
     },
-    safety: {
-      mandatoryNotice:
-        "Nova est actuellement un prototype en développement. Les informations présentées sur ce site ne constituent pas un avis médical et ne remplacent pas l’accompagnement d’un professionnel de santé.",
-      faqMedicalAnswer:
-        "Nova est actuellement présenté comme un prototype d’assistance au mouvement. Il n’est pas présenté comme un dispositif médical certifié et ne remplace pas l’avis d’un professionnel de santé.",
+      safety: {
+        mandatoryNotice:
+          "Nova est actuellement un prototype en développement. Les informations présentées sur ce site ne constituent pas un avis médical et ne remplacent pas l’accompagnement d’un professionnel de santé.",
+        faqMedicalAnswer:
+        "Nova est actuellement présenté comme un prototype d’assistance au mouvement. Son cadre d’usage reste à définir et il ne remplace pas l’avis d’un professionnel de santé.",
     },
     home: {
       hero: {
@@ -327,10 +414,10 @@ export const siteContent = {
       exclusions: {
         title: "Ce que Nova ne prétend pas faire",
         description:
-          "Nova est un prototype en développement. Il ne remplace pas un avis médical, ne garantit pas une adaptation à chaque situation et n’est pas présenté comme une solution certifiée sur le plan médical.",
+          "Nova est un prototype en développement. Il ne remplace pas un avis médical, ne garantit pas une adaptation à chaque situation et reste à confirmer avant toute mise à disposition plus large.",
         points: [
           "Ne remplace pas un professionnel de santé",
-          "Ne garantit pas une adaptation à tous les utilisateurs",
+          "Ne garantit pas une adaptation à chaque situation",
           "N’est pas commercialisé pour le moment",
           "Doit encore être testé et amélioré",
         ],
@@ -544,36 +631,144 @@ export const siteContent = {
       },
     },
     aPropos: {
-      eyebrow: "À propos",
-      title: "Nova est une startup étudiante orientée vers un besoin humain concret",
+      eyebrow: "À propos de Nova",
+      title: "Une startup étudiante au service d’un besoin humain",
       description:
-        "Le projet relie ingénierie, respect de la pratique et approche responsable pour construire un prototype sérieux et crédible.",
-      mission:
-        "Nova est une startup étudiante née d’un objectif simple : utiliser l’ingénierie pour répondre à un besoin humain, concret et profondément lié à la dignité dans la pratique quotidienne de la prière.",
-      why:
-        "Le projet existe parce que certaines personnes rencontrent des difficultés lors de la descente, de la position assise et de la remontée. Nova explore une réponse technique utile, claire et respectueuse.",
-      startup:
-        "La structure étudiante permet d’avancer par itérations : compréhension du besoin, définition du prototype, clarification du langage et préparation d’un échange crédible avec des partenaires.",
-      values: ["Dignité", "Accessibilité", "Respect", "Innovation utile", "Sécurité", "Confiance"],
-      vision:
-        "À terme, Nova veut disposer d’une présentation plus complète du prototype, de ses visuels, de ses ressources et d’un site bilingue capable d’accompagner la croissance du projet.",
-    },
-    contactPage: {
-      eyebrow: "Contact",
-      title: "Échanger avec l’équipe Nova",
-      description:
-        "Le formulaire de la V1 est simulé côté client. Il prépare la future connexion à un email, une API ou un CRM.",
-      consent:
-        "J’accepte que Nova utilise les informations transmises pour répondre à ma demande.",
-      success:
-        "Merci. Votre demande a bien été enregistrée dans cette version de démonstration du site.",
-      profileOptions: [
-        "Utilisateur potentiel",
-        "Proche / aidant",
-        "Professionnel",
-        "Partenaire",
-        "Autre",
+        "Nova est née d’un objectif simple : utiliser l’ingénierie pour répondre à un besoin concret lié à la dignité, au confort et à la confiance dans la pratique quotidienne de la prière.",
+      visual: {
+        label: "Mission Nova",
+        note:
+          "Le projet avance comme un prototype en développement, avec une approche humaine, responsable et progressive.",
+      },
+      mission: {
+        title: "Notre mission",
+        description:
+          "Développer un prototype de dispositif d’assistance au mouvement capable d’accompagner certaines transitions de la prière avec respect, prudence et attention portée à l’utilisateur.",
+        cards: [
+          {
+            title: "Accompagner les mouvements",
+            description:
+              "Explorer une assistance pensée autour des transitions qui peuvent devenir plus exigeantes pendant la prière.",
+          },
+          {
+            title: "Préserver la dignité",
+            description:
+              "Concevoir une solution qui respecte la personne, sa pratique et l’importance de ces gestes au quotidien.",
+          },
+          {
+            title: "Construire avec prudence",
+            description:
+              "Faire évoluer le prototype étape par étape sans promettre plus que ce qui est réellement démontré aujourd’hui.",
+          },
+        ],
+      },
+      origin: {
+        title: "Pourquoi Nova existe",
+        description:
+          "Pour certaines personnes, les mouvements de la prière peuvent devenir difficiles à cause de limitations ou de gênes au niveau des genoux. Nova explore une solution pensée autour de ces gestes, avec une approche progressive et centrée sur l’humain.",
+        points: [
+          {
+            title: "Un besoin concret",
+            description:
+              "Le projet part d’une difficulté réelle observée autour de certaines transitions importantes de la prière.",
+          },
+          {
+            title: "Une pratique quotidienne",
+            description:
+              "Nova s’inscrit dans un contexte personnel et régulier, où le confort, la confiance et le respect comptent particulièrement.",
+          },
+          {
+            title: "Une réponse progressive",
+            description:
+              "L’objectif est d’explorer une assistance crédible et évolutive, sans présenter le prototype comme une solution finalisée.",
+          },
+        ],
+      },
+      studentStartup: {
+        title: "Une démarche étudiante et responsable",
+        description:
+          "Nova est portée par une démarche étudiante : apprendre, concevoir, tester, améliorer et construire progressivement une solution utile, responsable et crédible.",
+        items: [
+          "Comprendre un besoin réel",
+          "Construire un prototype concret",
+          "Tester avec prudence",
+          "Améliorer avec les retours utilisateurs",
+        ],
+      },
+      valuesTitle: "Nos valeurs",
+      values: [
+        {
+          title: "Dignité",
+          description:
+            "Préserver le respect de l’utilisateur dans une pratique personnelle et importante.",
+        },
+        {
+          title: "Accessibilité",
+          description:
+            "Explorer une solution utile pour des personnes ayant des difficultés dans certains mouvements.",
+        },
+        {
+          title: "Respect",
+          description:
+            "Concevoir autour des gestes de la prière avec attention et sensibilité.",
+        },
+        {
+          title: "Innovation utile",
+          description:
+            "Utiliser l’ingénierie pour répondre à un besoin concret, pas pour ajouter de la complexité inutile.",
+        },
+        {
+          title: "Sécurité",
+          description:
+            "Avancer avec prudence, transparence et une conscience claire des limites du prototype.",
+        },
+        {
+          title: "Confiance",
+          description:
+            "Aider l’utilisateur à aborder certains mouvements avec plus de sérénité.",
+        },
       ],
+      team: {
+        title: "L’équipe",
+        description:
+          "Nova est un projet porté par une équipe étudiante engagée dans le développement d’une solution à la fois technique, humaine et responsable.",
+        note:
+          "Les profils détaillés de l’équipe pourront être ajoutés prochainement.",
+        roles: [
+          {
+            title: "Conception produit",
+            description:
+              "Structurer l’expérience, clarifier le besoin et définir une direction cohérente pour le prototype.",
+          },
+          {
+            title: "Développement technique",
+            description:
+              "Faire évoluer le prototype avec une logique d’ingénierie utile, progressive et réaliste.",
+          },
+          {
+            title: "Recherche utilisateur",
+            description:
+              "Mieux comprendre les besoins, les limites perçues et les attentes des futurs échanges autour du projet.",
+          },
+        ],
+      },
+      vision: {
+        title: "Notre vision",
+        description:
+          "Faire évoluer Nova étape par étape vers une solution mieux testée, mieux documentée et plus proche des besoins réels des utilisateurs.",
+        items: [
+          "Améliorer le prototype",
+          "Écouter les retours utilisateurs",
+          "Documenter les limites et les avancées",
+          "Construire des collaborations utiles",
+        ],
+        secondaryLabel: "Voir les ressources",
+      },
+      finalCta: {
+        title: "Vous souhaitez découvrir Nova ou échanger avec l’équipe ?",
+        description:
+          "Contactez-nous pour poser une question, présenter un besoin ou discuter d’une collaboration.",
+      },
     },
   },
 } as const;

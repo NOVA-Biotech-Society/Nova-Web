@@ -16,7 +16,7 @@ export function FAQItem({ answer, question }: FAQItemProps) {
       <button
         aria-controls={panelId}
         aria-expanded={isOpen}
-        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-foreground sm:px-6 sm:py-5"
+        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/30 sm:px-6 sm:py-5"
         onClick={() => setIsOpen((current) => !current)}
         type="button"
       >
