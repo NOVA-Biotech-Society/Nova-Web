@@ -1,19 +1,23 @@
 import Image from "next/image";
-import Link from "next/link";
 import { MobileMenu } from "@/components/layout/MobileMenu";
+import { NavigationLink } from "@/components/layout/NavigationLink";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { navigationItems, primaryCta } from "@/data/navigation";
 
+function getTopHref(href: string) {
+  return `${href}#contenu-principal`;
+}
+
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/92 backdrop-blur-xl">
+    <header className="site-header sticky top-0 z-40 border-b border-border/70 bg-background/92 backdrop-blur-xl">
       <Container className="relative max-w-7xl">
-        <div className="flex h-20 items-center justify-between gap-6">
-          <Link className="flex min-w-fit items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30" href="/">
+        <div className="site-header-inner flex h-20 items-center justify-between gap-6">
+          <NavigationLink className="flex min-w-fit items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30" href={getTopHref("/")}>
             <Image
               alt="Nova"
-              className="h-14 w-14 object-contain"
+              className="site-header-logo h-14 w-14 object-contain"
               height={56}
               priority
               src="/images/logo/nova-logo-noir-transparent.png"
@@ -23,18 +27,18 @@ export function Header() {
               <span className="block text-lg font-semibold text-foreground uppercase">Nova</span>
               <span className="block text-xs text-muted">Prototype en développement</span>
             </div>
-          </Link>
+          </NavigationLink>
 
           <nav aria-label="Navigation principale" className="hidden flex-1 justify-center lg:flex">
             <ul className="flex items-center justify-center gap-1 xl:gap-2">
               {navigationItems.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <NavigationLink
                     className="block whitespace-nowrap rounded-full px-3 py-2 text-center text-sm font-medium leading-none text-foreground/90 hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 xl:px-4"
-                    href={item.href}
+                    href={getTopHref(item.href)}
                   >
                     {item.label}
-                  </Link>
+                  </NavigationLink>
                 </li>
               ))}
             </ul>

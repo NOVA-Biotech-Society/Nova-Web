@@ -122,7 +122,7 @@ export const siteContent = {
     home: {
       hero: {
         title:
-          "Nova accompagne les mouvements de la prière avec confort, stabilité et dignité.",
+          "Nova accompagne la prière avec confort et stabilité.",
         subtitle:
           "Un prototype de dispositif d’assistance au mouvement pensé pour accompagner la descente, la position assise et la remontée lors de la prière.",
       },
@@ -188,7 +188,7 @@ export const siteContent = {
         ],
       },
       prototype: {
-        title: "Un prototype présenté avec transparence",
+        title: "Un prototype encore en développement",
         description:
           "L’accueil présente Nova comme un prototype en développement, non commercialisé pour le moment, avec une communication volontairement prudente.",
         highlights: [
@@ -267,7 +267,7 @@ export const siteContent = {
         },
       ],
       componentsNote:
-        "Les détails techniques pourront évoluer avec les prochaines itérations du prototype.",
+        "Ces éléments restent volontairement généraux et seront précisés à mesure que le prototype évolue.",
       movements: [
         {
           title: "Position debout",

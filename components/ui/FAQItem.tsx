@@ -12,7 +12,7 @@ export function FAQItem({ answer, question }: FAQItemProps) {
   const panelId = useId();
 
   return (
-    <div className="rounded-[24px] border border-border/80 bg-surface">
+    <div className="overflow-hidden rounded-[24px] border border-border/80 bg-surface">
       <button
         aria-controls={panelId}
         aria-expanded={isOpen}
@@ -21,15 +21,31 @@ export function FAQItem({ answer, question }: FAQItemProps) {
         type="button"
       >
         <span>{question}</span>
-        <span aria-hidden="true" className="text-2xl font-light text-primary">
-          {isOpen ? "−" : "+"}
+        <span
+          aria-hidden="true"
+          className={[
+            "text-2xl font-light text-primary transition-transform duration-200 ease-out",
+            isOpen ? "rotate-45" : "rotate-0",
+          ].join(" ")}
+        >
+          +
         </span>
       </button>
-      {isOpen ? (
-        <div className="border-t border-border/80 px-5 py-4 text-sm leading-7 text-muted sm:px-6 sm:text-base" id={panelId}>
-          {answer}
+
+      <div
+        aria-hidden={!isOpen}
+        className={[
+          "grid transition-[grid-template-rows,opacity] duration-300 ease-out",
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+        ].join(" ")}
+        id={panelId}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="border-t border-border/80 px-5 py-4 text-sm leading-7 text-muted sm:px-6 sm:text-base">
+            {answer}
+          </div>
         </div>
-      ) : null}
+      </div>
     </div>
   );
 }

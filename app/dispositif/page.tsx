@@ -92,7 +92,7 @@ export default function DispositifPage() {
         eyebrow="Composants principaux"
         title="Une structure expliquée avec prudence"
       >
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-5">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {device.components.map((item) => (
             <FeatureCard description={item.description} key={item.title} title={item.title} />
           ))}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ScrollInteractions } from "@/components/ui/ScrollInteractions";
 import { content } from "@/data/content";
 import "./globals.css";
 
@@ -59,6 +60,7 @@ export default function RootLayout({
           Aller au contenu principal
         </a>
         <div className="relative flex min-h-full flex-col">
+          <ScrollInteractions />
           <Header />
           <main id="contenu-principal" className="flex-1">
             {children}

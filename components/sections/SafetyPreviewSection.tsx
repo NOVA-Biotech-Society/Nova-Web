@@ -4,9 +4,9 @@ import { Section } from "@/components/ui/Section";
 import { content } from "@/data/content";
 
 const safetyPoints = [
-  "Aucune promesse médicale ou conclusion d’usage généralisée n’est formulée.",
-  "Un prototype présenté avec ses limites actuelles et ses prochaines étapes.",
-  "Un discours pensé pour rester crédible auprès des partenaires et des utilisateurs potentiels.",
+  "Le cadre d’usage reste en construction et sera précisé avec les prochaines étapes.",
+  "L’état du projet est expliqué simplement, avec une progression encore en cours.",
+  "Le ton reste clair et sobre pour faciliter les échanges avec les personnes intéressées.",
 ];
 
 export function SafetyPreviewSection() {

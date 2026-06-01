@@ -38,7 +38,7 @@ export function HeroSection() {
             <p className="mt-6 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
               Dispositif d’assistance au mouvement
             </p>
-            <h1 className="mt-4 max-w-5xl text-4xl font-semibold leading-[1.05] tracking-normal text-foreground sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-normal text-foreground sm:text-5xl lg:text-6xl">
               {content.home.hero.title}
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-muted sm:text-xl">

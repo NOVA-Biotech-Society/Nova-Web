@@ -1,10 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { NavigationLink } from "@/components/layout/NavigationLink";
 import { Button } from "@/components/ui/Button";
 import { navigationItems, primaryCta } from "@/data/navigation";
+
+function getTopHref(href: string) {
+  return `${href}#contenu-principal`;
+}
 
 export function MobileMenu() {
   const pathname = usePathname();
@@ -35,17 +39,17 @@ export function MobileMenu() {
 
                   return (
                     <li key={item.href}>
-                      <Link
+                      <NavigationLink
                         className={[
                           "block rounded-2xl px-4 py-3 text-sm font-medium",
                           isActive ? "bg-primary/8 text-primary" : "text-foreground hover:bg-surface-alt/80",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
                         ].join(" ")}
-                        href={item.href}
-                        onClick={() => setIsOpen(false)}
+                        href={getTopHref(item.href)}
+                        onNavigate={() => setIsOpen(false)}
                       >
                         {item.label}
-                      </Link>
+                      </NavigationLink>
                     </li>
                   );
                 })}

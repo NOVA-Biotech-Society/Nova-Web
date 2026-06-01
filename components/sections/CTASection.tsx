@@ -20,15 +20,22 @@ export function CTASection({
   title = content.home.finalCta.title,
 }: CTASectionProps) {
   return (
-    <section className="py-16 sm:py-20">
+    <section className="border-y border-primary/15 bg-[linear-gradient(135deg,#101820_0%,#2c6f8e_100%)] py-12 text-primary-foreground sm:py-14">
       <Container>
-        <div className="rounded-lg border border-border/80 bg-[linear-gradient(135deg,#101820_0%,#2c6f8e_100%)] px-6 py-10 text-primary-foreground shadow-[0_22px_60px_-30px_rgba(16,24,32,0.45)] sm:px-10 sm:py-12">
+        <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-foreground/75">Nous contacter</p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-            <p className="mt-4 text-base leading-8 text-primary-foreground/82 sm:text-lg">{description}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-foreground/70">
+              Nous contacter
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-normal sm:text-3xl">
+              {title}
+            </h2>
+            <p className="mt-4 text-base leading-8 text-primary-foreground/82">
+              {description}
+            </p>
           </div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+
+          <div className="flex flex-col gap-3 sm:flex-row lg:min-w-[22rem] lg:justify-end">
             <Button href={primaryHref} size="lg">
               {primaryLabel}
             </Button>
