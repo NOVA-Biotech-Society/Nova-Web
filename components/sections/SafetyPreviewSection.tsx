@@ -1,43 +1,36 @@
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Section } from "@/components/ui/Section";
-import { content } from "@/data/content";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const safetyPoints = [
-  "Le cadre d’usage reste en construction et sera précisé avec les prochaines étapes.",
-  "L’état du projet est expliqué simplement, avec une progression encore en cours.",
-  "Le ton reste clair et sobre pour faciliter les échanges avec les personnes intéressées.",
+  "Non commercialisé",
+  "Tests à prévoir",
+  "Ne remplace pas un avis professionnel",
 ];
 
 export function SafetyPreviewSection() {
   return (
     <Section
-      description={content.home.safetyPreview.description}
-      eyebrow="Sécurité et confiance"
+      description="Nova est encore en développement. Le prototype n’est pas commercialisé et doit être testé progressivement."
+      eyebrow="Sécurité"
       id="securite"
-      title={content.home.safetyPreview.title}
+      title="Prototype. Prudence. Transparence."
+      tone="muted"
+      className="section-band-safety"
     >
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-        <Card className="rounded-lg bg-primary text-primary-foreground">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-foreground/80">
-            Avertissement important
-          </p>
-          <p className="mt-4 text-base leading-8 text-primary-foreground/92">{content.safety.mandatoryNotice}</p>
-        </Card>
-
-        <div className="space-y-4">
-          {safetyPoints.map((item) => (
-            <Card className="rounded-lg" key={item}>
-              <p className="text-sm leading-7 text-muted sm:text-base">{item}</p>
+      <div className="grid gap-5 md:grid-cols-3">
+        {safetyPoints.map((item, index) => (
+          <ScrollReveal delay={index * 80} key={item}>
+            <Card className="h-full rounded-lg">
+              <span className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">0{index + 1}</span>
+              <p className="mt-4 text-lg font-semibold leading-7 text-foreground">{item}</p>
             </Card>
-          ))}
-          <div className="pt-2">
-            <Button href="/securite" variant="secondary">
-              Comprendre le cadre de sécurité
-            </Button>
-          </div>
-        </div>
+          </ScrollReveal>
+        ))}
       </div>
+      <p className="mt-8 max-w-3xl text-sm leading-7 text-muted">
+        Les informations du site ne remplacent pas l’avis d’un professionnel qualifié.
+      </p>
     </Section>
   );
 }

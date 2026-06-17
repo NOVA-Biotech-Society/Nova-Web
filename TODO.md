@@ -1,7 +1,12 @@
 - [x] Ajouter logo officiel Nova
 - [x] Faire audit final global V1 avant présentation
+- [x] Recentrer le site sur une landing page principale allégée
+- [x] Ajouter les animations de reveal et la section produit sticky
+- [x] Simplifier les anciennes pages en fallbacks courts
+- [x] Alléger visuellement la page contact en gardant le formulaire simulé
 - [ ] Confirmer les couleurs exactes du logo si une charte finale est fournie
 - [ ] Ajouter images réelles du prototype
+- [ ] Vérifier la landing page avec les futurs visuels réels du prototype
 - [ ] Ajouter vidéo de démonstration
 - [ ] Ajouter brochure PDF
 - [ ] Ajouter fiche technique

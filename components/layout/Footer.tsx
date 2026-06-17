@@ -5,10 +5,6 @@ import { content } from "@/data/content";
 import { navigationItems } from "@/data/navigation";
 
 export function Footer() {
-  const contactAddress =
-    content.contact.info.items.find((item) => item.label === "Adresse de contact")?.value ??
-    "À confirmer";
-
   return (
     <footer className="border-t border-border/80 bg-surface/80 py-14">
       <Container>
@@ -40,14 +36,10 @@ export function Footer() {
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-foreground">Informations</h2>
             <ul className="mt-4 space-y-3 text-sm text-muted">
-              <li>Contact : {contactAddress}</li>
-              <li>Mentions légales : bientôt disponibles</li>
-              <li>Politique de confidentialité : bientôt disponible</li>
-              <li>
-                <Link className="rounded-sm hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30" href="/ressources">
-                  Ressources
-                </Link>
-              </li>
+              <li>Prototype en développement</li>
+              <li>Non commercialisé pour le moment</li>
+              <li>Visuels réels à intégrer</li>
+              <li>Documents et mentions finales à prévoir</li>
             </ul>
           </div>
         </div>

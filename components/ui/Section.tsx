@@ -29,7 +29,7 @@ export function Section({
   tone = "default",
 }: SectionProps) {
   return (
-    <section className={["py-16 sm:py-20", toneClasses[tone], className ?? ""].join(" ").trim()} id={id}>
+    <section className={["scroll-mt-24 py-16 sm:py-20", toneClasses[tone], className ?? ""].join(" ").trim()} id={id}>
       <Container>
         {(eyebrow || title || description) && (
           <div className="mb-10 max-w-3xl sm:mb-12">

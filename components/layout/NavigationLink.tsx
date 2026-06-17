@@ -19,6 +19,16 @@ function normalizePath(path: string) {
   return cleanPath.length > 1 ? cleanPath.replace(/\/$/, "") : cleanPath;
 }
 
+function getHashTarget(href: string) {
+  const hashIndex = href.indexOf("#");
+
+  if (hashIndex === -1) {
+    return null;
+  }
+
+  return decodeURIComponent(href.slice(hashIndex + 1));
+}
+
 export function NavigationLink({
   children,
   href,
@@ -32,17 +42,23 @@ export function NavigationLink({
     return normalizePath(pathname) === normalizePath(href);
   }
 
-  function scrollToPageTop() {
+  function getScrollBehavior(): ScrollBehavior {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
+    return prefersReducedMotion ? "auto" : "smooth";
+  }
+
+  function scrollToPageTop() {
+    const behavior = getScrollBehavior();
+
     window.scrollTo({
-      behavior: prefersReducedMotion ? "auto" : "smooth",
+      behavior,
       top: 0,
     });
 
-    if (!prefersReducedMotion) {
+    if (behavior === "smooth") {
       window.setTimeout(() => {
         window.scrollTo({
           behavior: "auto",
@@ -52,20 +68,49 @@ export function NavigationLink({
     }
   }
 
+  function scrollToHashTarget(targetId: string) {
+    const target = document.getElementById(targetId);
+
+    if (!target) {
+      scrollToPageTop();
+      return;
+    }
+
+    const behavior = getScrollBehavior();
+
+    window.history.pushState(null, "", `#${targetId}`);
+    target.scrollIntoView({
+      behavior,
+      block: "start",
+    });
+  }
+
   function handleCurrentPageNavigation(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.currentTarget.target === "_blank" || !isCurrentPage()) {
+    if (event.currentTarget.target === "_blank") {
+      return;
+    }
+
+    const hashTarget = getHashTarget(href);
+
+    if (!isCurrentPage()) {
+      if (hashTarget && href.startsWith("/")) {
+        event.preventDefault();
+        onNavigate?.();
+        window.location.assign(href);
+      }
+
       return;
     }
 
     event.preventDefault();
     onNavigate?.();
-    scrollToPageTop();
-  }
 
-  function handleMouseDown(event: MouseEvent<HTMLAnchorElement>) {
-    if (event.button === 0) {
-      handleCurrentPageNavigation(event);
+    if (hashTarget) {
+      scrollToHashTarget(hashTarget);
+      return;
     }
+
+    scrollToPageTop();
   }
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -83,7 +128,6 @@ export function NavigationLink({
       {...props}
       href={href}
       onClick={handleClick}
-      onMouseDown={handleMouseDown}
     >
       {children}
     </Link>

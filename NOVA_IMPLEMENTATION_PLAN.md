@@ -784,11 +784,16 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 - [x] README créé
 - [x] TODO créé
 - [x] Audit final global V1 effectué
+- [x] Refonte landing page allégée effectuée
+- [x] Anciennes pages visibles simplifiées en fallbacks courts
+- [x] Navigation recentrée sur les ancres de la page principale
 
 ### Dernières modifications
 
 | Date | Tâche | Fichiers modifiés | Notes |
 |---|---|---|---|
+| 2026-06-15 | Ajout de variations couleur par section et par route | `app/globals.css`, `components/sections/`, `app/contact/page.tsx`, `app/dispositif/page.tsx`, `app/fonctionnement/page.tsx`, `app/securite/page.tsx`, `app/ressources/page.tsx`, `app/a-propos/page.tsx`, `NOVA_IMPLEMENTATION_PLAN.md` | Bandes colorées très douces ajoutées entre les sections de la homepage et thèmes distincts pour les routes fallback : bleu/cyan, vert, ambre, lavande et rose clair. |
+| 2026-06-15 | Refonte landing page immersive et allégée | `app/page.tsx`, `app/contact/page.tsx`, `app/dispositif/page.tsx`, `app/fonctionnement/page.tsx`, `app/securite/page.tsx`, `app/ressources/page.tsx`, `app/a-propos/page.tsx`, `components/sections/`, `components/ui/`, `components/layout/`, `app/globals.css`, `data/content.ts`, `data/navigation.ts`, `README.md`, `TODO.md`, `NOVA_IMPLEMENTATION_PLAN.md` | Accueil recentré sur hero, problème court, solution sticky, 3 transitions, prudence, timeline prototype et CTA final. Navigation par ancres, anciennes pages gardées en fallbacks courts, contact allégé, animations `ScrollReveal` ajoutées. `npm run lint` OK, `npm run build` OK, vérification navigateur desktop/mobile OK. |
 | 2026-04-27 | Création de la base V1 du site Nova | `app/`, `components/`, `data/`, `public/`, `package.json`, `next.config.ts`, `README.md`, `TODO.md`, `NOVA_IMPLEMENTATION_PLAN.md` | Bootstrap Next.js App Router + Tailwind, pages V1 en français, navigation responsive, formulaire simulé, lint OK, build OK |
 | 2026-04-27 | Intégration du logo Nova et correction du header | `components/layout/Header.tsx`, `components/layout/Footer.tsx`, `components/sections/HeroSection.tsx`, `public/images/logo/`, `NOVA_IMPLEMENTATION_PLAN.md`, `TODO.md` | Logo ajouté aux emplacements principaux, navigation desktop alignée, lint OK, build OK |
 | 2026-04-27 | Nettoyage du logo sans fond | `components/layout/Header.tsx`, `components/layout/Footer.tsx`, `components/sections/HeroSection.tsx`, `public/images/logo/nova-logo-noir-transparent.png`, `NOVA_IMPLEMENTATION_PLAN.md` | Création d’un PNG RGBA réellement transparent pour supprimer le damier visible autour du logo |
@@ -819,6 +824,11 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 
 | Date | Décision | Raison |
 |---|---|---|
+| 2026-06-15 | Différencier les sections et fallbacks avec des fonds colorés sobres | Créer plus de rythme visuel entre les pages sans introduire de visuels inventés ni surcharger l’identité Nova |
+| 2026-06-15 | Faire de `/` l’expérience principale du site | Réduire la longueur éditoriale et présenter Nova comme une landing page produit moderne, visuelle et rapide à comprendre |
+| 2026-06-15 | Garder `/dispositif`, `/fonctionnement`, `/securite`, `/ressources` et `/a-propos` comme fallbacks courts | Éviter les erreurs de route sans maintenir des pages secondaires longues qui fragmentent l’expérience |
+| 2026-06-15 | Utiliser CSS + `IntersectionObserver` pour les animations | Ajouter des reveals élégants sans dépendance lourde et en respectant `prefers-reduced-motion` |
+| 2026-06-15 | Garder `ProductVisual` comme visuel provisoire | Aucun visuel réel du prototype n’est disponible ; le site reste transparent et prêt à recevoir les futurs assets |
 | 2026-04-27 | Centraliser les textes et métadonnées dans `data/content.ts` | Préparer une V2 français / anglais sans refondre les pages |
 | 2026-04-27 | Utiliser des tokens de couleur temporaires sobres dans `app/globals.css` | Remplacer facilement la palette dès réception des couleurs exactes du logo |
 | 2026-04-27 | Utiliser une pile de polices locale et un build Webpack pour `npm run build` | Garantir un build reproductible dans l’environnement actuel sans dépendance réseau aux Google Fonts ni contrainte Turbopack |
@@ -864,6 +874,10 @@ Codex doit mettre cette section à jour après chaque tâche terminée.
 
 | Date | Composant | Statut | Notes |
 |---|---|---|---|
+| 2026-06-15 | `components/ui/ScrollReveal.tsx` | Création composant | Reveal au scroll avec `IntersectionObserver`, délais optionnels et respect de `prefers-reduced-motion` |
+| 2026-06-15 | `components/sections/StickyProductStory.tsx` | Création composant | Section solution sticky avec `ProductVisual` et trois panneaux courts |
+| 2026-06-15 | `components/sections/ShortRoutePage.tsx` | Création composant | Fallback court réutilisé par les anciennes routes secondaires |
+| 2026-06-15 | `components/ui/ProductVisual.tsx` | Allègement visuel | Placeholder produit simplifié et plus sobre, sans inventer d’asset réel |
 | 2026-05-26 | `app/a-propos/page.tsx` | Refonte page | Composition premium réalisée par réutilisation de `ProductVisual`, `Section`, `Card`, `Button`, `Badge`, `Container` et `CTASection` ; aucun nouveau composant partagé ajouté |
 | 2026-05-26 | `components/forms/ContactForm.tsx` | Amélioration composant | Formulaire client V1 avec champ sujet, validation basique, erreurs accessibles, consentement obligatoire, succès simulé et réinitialisation des champs |
 | 2026-05-26 | `app/contact/page.tsx` | Refonte page | Composition premium réalisée avec `ProductVisual`, `ContactForm`, `Section`, `Card`, `Button`, `Badge`, `Container` et `CTASection` |

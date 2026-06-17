@@ -1,20 +1,15 @@
 import Image from "next/image";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavigationLink } from "@/components/layout/NavigationLink";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { navigationItems, primaryCta } from "@/data/navigation";
-
-function getTopHref(href: string) {
-  return `${href}#contenu-principal`;
-}
 
 export function Header() {
   return (
     <header className="site-header sticky top-0 z-40 border-b border-border/70 bg-background/92 backdrop-blur-xl">
       <Container className="relative max-w-7xl">
         <div className="site-header-inner flex h-20 items-center justify-between gap-6">
-          <NavigationLink className="flex min-w-fit items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30" href={getTopHref("/")}>
+          <NavigationLink className="flex min-w-fit items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30" href="/">
             <Image
               alt="Nova"
               className="site-header-logo h-14 w-14 object-contain"
@@ -35,7 +30,7 @@ export function Header() {
                 <li key={item.href}>
                   <NavigationLink
                     className="block whitespace-nowrap rounded-full px-3 py-2 text-center text-sm font-medium leading-none text-foreground/90 hover:bg-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 xl:px-4"
-                    href={getTopHref(item.href)}
+                    href={item.href}
                   >
                     {item.label}
                   </NavigationLink>
@@ -45,9 +40,12 @@ export function Header() {
           </nav>
 
           <div className="hidden min-w-fit lg:block">
-            <Button className="whitespace-nowrap px-5" href={primaryCta.href}>
+            <NavigationLink
+              className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full border border-primary bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm hover:-translate-y-0.5 hover:bg-[#245f7a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+              href={primaryCta.href}
+            >
               {primaryCta.label}
-            </Button>
+            </NavigationLink>
           </div>
 
           <MobileMenu />

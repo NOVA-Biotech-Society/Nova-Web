@@ -3,12 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NavigationLink } from "@/components/layout/NavigationLink";
-import { Button } from "@/components/ui/Button";
 import { navigationItems, primaryCta } from "@/data/navigation";
-
-function getTopHref(href: string) {
-  return `${href}#contenu-principal`;
-}
 
 export function MobileMenu() {
   const pathname = usePathname();
@@ -45,7 +40,7 @@ export function MobileMenu() {
                           isActive ? "bg-primary/8 text-primary" : "text-foreground hover:bg-surface-alt/80",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
                         ].join(" ")}
-                        href={getTopHref(item.href)}
+                        href={item.href}
                         onNavigate={() => setIsOpen(false)}
                       >
                         {item.label}
@@ -56,9 +51,13 @@ export function MobileMenu() {
               </ul>
             </nav>
             <div className="mt-5">
-              <Button fullWidth href={primaryCta.href} onClick={() => setIsOpen(false)}>
+              <NavigationLink
+                className="inline-flex h-11 w-full items-center justify-center rounded-full border border-primary bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-[#245f7a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                href={primaryCta.href}
+                onNavigate={() => setIsOpen(false)}
+              >
                 {primaryCta.label}
-              </Button>
+              </NavigationLink>
             </div>
           </div>
         </div>

@@ -13,29 +13,29 @@ type CTASectionProps = {
 
 export function CTASection({
   description = content.home.finalCta.description,
-  primaryHref = "/contact",
+  primaryHref = "/contact#formulaire-contact",
   primaryLabel = content.cta.primary,
-  secondaryHref = "/dispositif",
-  secondaryLabel = content.cta.secondaryDevice,
+  secondaryHref = null,
+  secondaryLabel = null,
   title = content.home.finalCta.title,
 }: CTASectionProps) {
   return (
-    <section className="border-y border-primary/15 bg-[linear-gradient(135deg,#101820_0%,#2c6f8e_100%)] py-12 text-primary-foreground sm:py-14">
+    <section className="section-band-contact border-y border-primary/12 py-16 text-foreground sm:py-20">
       <Container>
-        <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary-foreground/70">
+        <div className="mx-auto max-w-4xl text-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
               Nous contacter
             </p>
-            <h2 className="mt-3 text-2xl font-semibold leading-tight tracking-normal sm:text-3xl">
+            <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-normal sm:text-5xl">
               {title}
             </h2>
-            <p className="mt-4 text-base leading-8 text-primary-foreground/82">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-muted sm:text-lg">
               {description}
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row lg:min-w-[22rem] lg:justify-end">
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
             <Button href={primaryHref} size="lg">
               {primaryLabel}
             </Button>

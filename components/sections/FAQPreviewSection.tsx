@@ -19,7 +19,7 @@ export function FAQPreviewSection() {
         ))}
       </div>
       <div className="mt-8">
-        <Button href="/contact" variant="secondary">
+        <Button href="/contact#formulaire-contact" variant="secondary">
           Poser une question
         </Button>
       </div>

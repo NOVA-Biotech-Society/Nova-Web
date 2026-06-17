@@ -13,19 +13,19 @@ export const siteContent = {
     brand: {
       name: "Nova",
       shortDescription:
-        "Nova développe un prototype de dispositif d’assistance au mouvement conçu pour accompagner certains gestes de la prière avec confort, stabilité et dignité.",
+        "Prototype d’assistance au mouvement pour les transitions de la prière.",
       status: "Prototype en développement",
     },
     cta: {
       primary: "Nous contacter",
-      secondaryDevice: "Découvrir le dispositif",
+      secondaryDevice: "Découvrir Nova",
       secondaryFunctioning: "Comprendre le fonctionnement",
     },
     contact: {
       eyebrow: "Contact",
       title: "Échanger avec l’équipe Nova",
       description:
-        "Vous souhaitez poser une question, partager un besoin ou discuter d’une collaboration autour du prototype Nova ? Contactez-nous simplement via le formulaire.",
+        "Posez une question, partagez un besoin ou ouvrez une discussion autour du prototype.",
       visual: {
         label: "Contact Nova",
         note:
@@ -34,14 +34,14 @@ export const siteContent = {
       form: {
         title: "Envoyer une demande",
         description:
-          "Décrivez votre demande en quelques mots. L’équipe Nova pourra ensuite vous répondre avec plus de contexte.",
+          "Quelques informations suffisent pour préparer l’échange.",
         consent:
           "J’accepte que Nova utilise les informations transmises pour répondre à ma demande.",
         submitLabel: "Envoyer ma demande",
         pendingLabel: "Préparation en cours...",
         successTitle: "Votre message a bien été préparé.",
         successDescription:
-          "Merci pour votre intérêt. Dans une future version, ce formulaire sera relié à un service d’envoi ou à un CRM.",
+          "Merci pour votre intérêt. Le formulaire reste simulé dans cette V1.",
         profileOptions: [
           "Utilisateur potentiel",
           "Proche / aidant",
@@ -105,12 +105,12 @@ export const siteContent = {
         ],
       },
       finalNote:
-        "Nova ne remplace pas un avis médical. En cas de douleur, blessure ou limitation importante, il est recommandé de consulter un professionnel qualifié.",
+        "Les informations partagées ne remplacent pas l’avis d’un professionnel qualifié.",
       finalCta: {
         title: "Vous souhaitez mieux comprendre Nova avant d’écrire ?",
         description:
-          "Vous pouvez consulter la présentation du dispositif ou contacter l’équipe directement depuis cette page.",
-        secondaryLabel: "Découvrir le dispositif",
+          "La page principale présente l’essentiel du prototype en quelques sections.",
+        secondaryLabel: "Découvrir Nova",
       },
     },
       safety: {
@@ -122,15 +122,15 @@ export const siteContent = {
     home: {
       hero: {
         title:
-          "Nova accompagne la prière avec confort et stabilité.",
+          "Accompagner les mouvements de la prière avec stabilité et dignité.",
         subtitle:
-          "Un prototype de dispositif d’assistance au mouvement pensé pour accompagner la descente, la position assise et la remontée lors de la prière.",
+          "Nova développe un prototype d’assistance au mouvement pensé pour les transitions exigeantes : descendre, s’asseoir, puis se relever.",
       },
       problem: {
-        title: "Quand certains mouvements deviennent plus difficiles",
+        title: "Quand certains mouvements deviennent difficiles",
         paragraphs: [
-          "Pour certaines personnes, certains mouvements de la prière peuvent demander davantage d’attention, de préparation et de confiance, en particulier autour des transitions au niveau des genoux.",
-          "Nova est né pour explorer une assistance respectueuse, progressive et centrée sur ces moments précis : descendre, rester assis, se stabiliser puis remonter.",
+          "La descente, la position au sol et la remontée peuvent demander un effort important au niveau des genoux.",
+          "Nova explore une assistance respectueuse, progressive et centrée sur ces transitions.",
         ],
       },
       solution: {
@@ -208,9 +208,9 @@ export const siteContent = {
           "La FAQ courte clarifie le statut du prototype, sa disponibilité et la manière de contacter l’équipe.",
       },
       finalCta: {
-        title: "Ouvrir une discussion sérieuse autour du prototype",
+        title: "Vous souhaitez découvrir Nova ?",
         description:
-          "Nova dispose maintenant d’une page d’accueil claire pour partager son avancement, recueillir des retours et préparer la suite du développement.",
+          "Contactez l’équipe pour poser une question, partager un besoin ou discuter d’une collaboration.",
       },
     },
     dispositif: {
@@ -515,7 +515,7 @@ export const siteContent = {
         title: "Information importante",
         text: "Nova est actuellement un prototype en développement. Les informations présentées sur ce site ne constituent pas un avis médical et ne remplacent pas l\u0027accompagnement d\u0027un professionnel de santé.",
         extra:
-          "En cas de douleur, blessure, limitation importante ou situation médicale particulière, il est recommandé de consulter un professionnel qualifié avant d\u0027utiliser une solution d\u0027assistance au mouvement.",
+          "En cas de situation particulière, il est recommandé de demander l\u0027avis d\u0027un professionnel qualifié avant d\u0027utiliser une solution d\u0027assistance au mouvement.",
       },
       transparency: {
         title: "Construire avec transparence",
