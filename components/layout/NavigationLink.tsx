@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLocale } from "next-intl";
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
+import { localizedHref } from "@/i18n/href";
 
 type NavigationLinkProps = Omit<
   AnchorHTMLAttributes<HTMLAnchorElement>,
@@ -37,9 +39,11 @@ export function NavigationLink({
   ...props
 }: NavigationLinkProps) {
   const pathname = usePathname();
+  const locale = useLocale();
+  const localizedTarget = localizedHref(href, locale);
 
   function isCurrentPage() {
-    return normalizePath(pathname) === normalizePath(href);
+    return normalizePath(pathname) === normalizePath(localizedTarget);
   }
 
   function getScrollBehavior(): ScrollBehavior {
@@ -96,7 +100,7 @@ export function NavigationLink({
       if (hashTarget && href.startsWith("/")) {
         event.preventDefault();
         onNavigate?.();
-        window.location.assign(href);
+        window.location.assign(localizedTarget);
       }
 
       return;
@@ -126,7 +130,7 @@ export function NavigationLink({
   return (
     <Link
       {...props}
-      href={href}
+      href={localizedTarget}
       onClick={handleClick}
     >
       {children}

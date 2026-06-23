@@ -4,16 +4,21 @@
 - [x] Ajouter les animations de reveal et la section produit sticky
 - [x] Simplifier les anciennes pages en fallbacks courts
 - [x] Alléger visuellement la page contact en gardant le formulaire simulé
+- [x] Intégrer une scène 3D du prototype (Three.js) sur le hero et la section solution
+- [x] Brancher le formulaire de contact à un service d’envoi (Resend, via /api/contact)
+- [x] Ajouter la version anglaise (i18n FR/EN avec next-intl, routes /en)
+- [x] Ajouter une page mentions légales (brouillon)
+- [x] Ajouter une politique de confidentialité (brouillon)
+- [x] Ajouter une mesure d’audience respectueuse de la vie privée (Vercel Analytics)
+- [x] Ajouter SEO/OpenGraph (metadata, image OG générée, sitemap, robots, hreflang)
+- [ ] Fournir le modèle GLB réel du prototype (`public/models/nova-prototype.glb`)
+- [ ] Renseigner les variables Resend en production (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`)
+- [ ] Renseigner `NEXT_PUBLIC_SITE_URL` avec le domaine de production
 - [ ] Confirmer les couleurs exactes du logo si une charte finale est fournie
 - [ ] Ajouter images réelles du prototype
-- [ ] Vérifier la landing page avec les futurs visuels réels du prototype
 - [ ] Ajouter vidéo de démonstration
-- [ ] Ajouter brochure PDF
-- [ ] Ajouter fiche technique
-- [ ] Brancher formulaire à un email ou CRM
-- [ ] Ajouter version anglaise V2
-- [ ] Ajouter politique de confidentialité finale
-- [ ] Ajouter mentions légales
-- [ ] Ajouter analytics privacy-friendly
+- [ ] Ajouter brochure PDF et fiche technique
+- [ ] Faire relire les mentions légales et la politique de confidentialité (revue juridique)
 - [ ] Faire audit accessibilité automatisé complet avant mise en production
 - [ ] Faire revue juridique des formulations liées à la santé
+- [ ] (Optionnel) Générer une image OpenGraph localisée pour /en

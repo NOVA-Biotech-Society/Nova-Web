@@ -1,6 +1,8 @@
+import { getLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { isSupportedLocale, type SiteLocale } from "@/data/content";
 
 type ShortRoutePageProps = {
   description: string;
@@ -9,7 +11,15 @@ type ShortRoutePageProps = {
   tone?: "about" | "device" | "functioning" | "resources" | "safety";
 };
 
-export function ShortRoutePage({ description, label, title, tone = "device" }: ShortRoutePageProps) {
+const buttonLabels: Record<SiteLocale, { home: string; contact: string }> = {
+  fr: { home: "Retour à l’accueil", contact: "Nous contacter" },
+  en: { home: "Back to home", contact: "Contact us" },
+};
+
+export async function ShortRoutePage({ description, label, title, tone = "device" }: ShortRoutePageProps) {
+  const rawLocale = await getLocale();
+  const locale = isSupportedLocale(rawLocale) ? rawLocale : "fr";
+  const labels = buttonLabels[locale];
   return (
     <section className={`short-route-page short-route-page-${tone} min-h-[calc(100svh-5rem)] py-20 sm:py-24 lg:py-32`}>
       <Container>
@@ -21,10 +31,10 @@ export function ShortRoutePage({ description, label, title, tone = "device" }: S
           <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">{description}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Button href="/" size="lg">
-              Retour à l’accueil
+              {labels.home}
             </Button>
             <Button href="/contact#formulaire-contact" size="lg" variant="secondary">
-              Nous contacter
+              {labels.contact}
             </Button>
           </div>
         </div>

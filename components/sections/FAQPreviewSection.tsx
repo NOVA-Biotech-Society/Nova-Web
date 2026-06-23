@@ -1,10 +1,21 @@
+import { getLocale } from "next-intl/server";
 import { Button } from "@/components/ui/Button";
 import { FAQItem } from "@/components/ui/FAQItem";
 import { Section } from "@/components/ui/Section";
-import { content } from "@/data/content";
-import { faqItems } from "@/data/faq";
+import { getContent, isSupportedLocale, type SiteLocale } from "@/data/content";
+import { getFaqItems } from "@/data/faq";
 
-export function FAQPreviewSection() {
+const ctaLabelByLocale: Record<SiteLocale, string> = {
+  fr: "Poser une question",
+  en: "Ask a question",
+};
+
+export async function FAQPreviewSection() {
+  const rawLocale = await getLocale();
+  const locale = isSupportedLocale(rawLocale) ? rawLocale : "fr";
+  const content = getContent(locale);
+  const faqItems = getFaqItems(locale);
+
   return (
     <Section
       description={content.home.faqPreview.description}
@@ -20,7 +31,7 @@ export function FAQPreviewSection() {
       </div>
       <div className="mt-8">
         <Button href="/contact#formulaire-contact" variant="secondary">
-          Poser une question
+          {ctaLabelByLocale[locale]}
         </Button>
       </div>
     </Section>
