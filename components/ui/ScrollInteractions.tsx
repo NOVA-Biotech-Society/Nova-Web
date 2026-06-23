@@ -35,6 +35,54 @@ export function ScrollInteractions() {
       });
     }
 
+    function updateBackgroundLogo(progress: number) {
+      if (reducedMotionQuery.matches) {
+        document.documentElement.style.setProperty("--nova-bg-logo-x", "-12vw");
+        document.documentElement.style.setProperty("--nova-bg-logo-y", "44vh");
+        document.documentElement.style.setProperty("--nova-bg-logo-rotate", "-6deg");
+        document.documentElement.style.setProperty("--nova-bg-logo-scale", "0.98");
+        document.documentElement.style.setProperty("--nova-bg-logo-opacity", "0.05");
+        return;
+      }
+
+      const t = clamp(progress);
+      const inverseT = 1 - t;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      // Gentle vertical parallax that bleeds off the left edge as an intentional
+      // corner motif — it rises slowly as the page scrolls and never crosses
+      // into the central content or the 3D scene on the right.
+      const start = {
+        x: viewportWidth * -0.14,
+        y: viewportHeight * 0.58,
+      };
+      const control = {
+        x: viewportWidth * -0.1,
+        y: viewportHeight * 0.42,
+      };
+      const end = {
+        x: viewportWidth * -0.02,
+        y: viewportHeight * 0.24,
+      };
+      const x =
+        inverseT * inverseT * start.x +
+        2 * inverseT * t * control.x +
+        t * t * end.x;
+      const y =
+        inverseT * inverseT * start.y +
+        2 * inverseT * t * control.y +
+        t * t * end.y;
+      const rotation = -6 + t * 12;
+      const scale = 0.96 + t * 0.1;
+      const opacity = 0.055 + Math.sin(t * Math.PI) * 0.015;
+
+      document.documentElement.style.setProperty("--nova-bg-logo-x", `${x.toFixed(1)}px`);
+      document.documentElement.style.setProperty("--nova-bg-logo-y", `${y.toFixed(1)}px`);
+      document.documentElement.style.setProperty("--nova-bg-logo-rotate", `${rotation.toFixed(2)}deg`);
+      document.documentElement.style.setProperty("--nova-bg-logo-scale", scale.toFixed(3));
+      document.documentElement.style.setProperty("--nova-bg-logo-opacity", opacity.toFixed(3));
+    }
+
     function updateScrollState() {
       const currentScrollY = Math.max(window.scrollY, 0);
       const scrollableHeight =
@@ -50,6 +98,7 @@ export function ScrollInteractions() {
       document.body.dataset.scroll =
         currentScrollY > 24 ? "scrolled" : "top";
       document.body.dataset.scrollDirection = direction;
+      updateBackgroundLogo(progress);
       updateScrollScenes();
 
       lastScrollY = currentScrollY;
@@ -110,5 +159,10 @@ export function ScrollInteractions() {
     };
   }, []);
 
-  return <div aria-hidden="true" className="scroll-progress" />;
+  return (
+    <>
+      <div aria-hidden="true" className="scroll-progress" />
+      <div aria-hidden="true" className="nova-scroll-logo" />
+    </>
+  );
 }

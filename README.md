@@ -10,12 +10,14 @@ La V1 est désormais recentrée sur une landing page courte, visuelle et immersi
 
 ## Stack
 
-- Next.js
-- App Router
-- TypeScript
-- Tailwind CSS
-- Architecture modulaire
-- Responsive mobile-first
+- Next.js 16 (App Router)
+- React 19 / TypeScript
+- Tailwind CSS v4
+- Three.js (scène 3D du prototype, chargée en lazy + fallback procédural)
+- next-intl (internationalisation FR / EN)
+- Resend (envoi du formulaire de contact via `/api/contact`)
+- Vercel Analytics (mesure d’audience sans cookie)
+- Architecture modulaire, responsive mobile-first
 
 ## Installation
 
@@ -31,43 +33,75 @@ npm run build
 npm run lint
 ```
 
+## Variables d’environnement
+
+Copier `.env.example` vers `.env.local` et renseigner :
+
+```bash
+RESEND_API_KEY=        # clé API Resend (envoi des emails du formulaire)
+CONTACT_TO_EMAIL=      # adresse qui reçoit les demandes
+CONTACT_FROM_EMAIL=    # expéditeur vérifié dans Resend (ex: "Nova <contact@domaine.com>")
+NEXT_PUBLIC_SITE_URL=  # URL publique (canonical, sitemap, OpenGraph, hreflang)
+```
+
+Sans ces variables, le formulaire renvoie une erreur claire (503) au lieu d’envoyer un email.
+
+## Internationalisation (FR / EN)
+
+- Le français est servi sans préfixe (`/`, `/contact`), l’anglais sous `/en` (`/en`, `/en/contact`).
+- Les locales et le préfixe sont définis dans `i18n/routing.ts` ; le routage passe par `middleware.ts`.
+- Les contenus sont centralisés et bilingues dans `data/content.ts` (`siteContent.fr` / `siteContent.en`), avec `getContent(locale)`.
+- Un sélecteur de langue est disponible dans l’en-tête et le menu mobile.
+- Pour ajouter une langue : l’ajouter à `supportedLocales` (data/content.ts) et à `routing.locales`, puis fournir les traductions.
+
 ## Structure
 
 ```txt
 app/
-  layout.tsx
-  page.tsx
-  dispositif/page.tsx
-  fonctionnement/page.tsx
-  securite/page.tsx
-  ressources/page.tsx
-  a-propos/page.tsx
-  contact/page.tsx
+  [locale]/
+    layout.tsx        # html/body, providers, header/footer, metadata + hreflang
+    page.tsx          # landing
+    contact/page.tsx
+    mentions-legales/page.tsx
+    confidentialite/page.tsx
+    dispositif|fonctionnement|securite|ressources|a-propos/page.tsx  # fallbacks courts
+  api/contact/route.ts  # envoi Resend
+  opengraph-image.tsx
+  sitemap.ts
+  robots.ts
+  globals.css
+
+i18n/
+  routing.ts          # locales + localePrefix
+  request.ts          # config next-intl
+  navigation.ts       # Link / useRouter localisés
+  href.ts             # helper de préfixe de locale
+middleware.ts         # routage des locales
 
 components/
-  layout/
+  layout/ (Header, Footer, MobileMenu, NavigationLink, LanguageSwitcher)
   sections/
-  ui/
+  ui/ (dont ProsthesisScene, ProsthesisSceneLazy, ProductVisual)
   forms/
 
 data/
-  navigation.ts
-  faq.ts
-  specs.ts
-  content.ts
+  navigation.ts       # getNavigationItems(locale)
+  faq.ts              # getFaqItems(locale)
+  content.ts          # siteContent.fr / siteContent.en, getContent(locale)
 
 public/
   images/logo/
-  images/prototype/
-  images/team/
-  documents/
+  models/             # déposer nova-prototype.glb ici
 ```
 
 ## Pages
 
-- `/` : expérience principale avec hero, problème, solution sticky, fonctionnement, sécurité, prototype et CTA final
-- `/contact` : formulaire complet, simulé pour la V1
-- `/dispositif`, `/fonctionnement`, `/securite`, `/ressources`, `/a-propos` : routes conservées comme fallbacks courts
+Chaque route existe en français (`/…`) et en anglais (`/en/…`).
+
+- `/` : expérience principale avec hero (scène 3D), problème, solution sticky, fonctionnement, sécurité, prototype et CTA final
+- `/contact` : formulaire complet relié à Resend via `/api/contact`
+- `/mentions-legales`, `/confidentialite` : pages légales (brouillons à faire relire)
+- `/dispositif`, `/fonctionnement`, `/securite`, `/ressources`, `/a-propos` : fallbacks courts
 
 ## État V1
 

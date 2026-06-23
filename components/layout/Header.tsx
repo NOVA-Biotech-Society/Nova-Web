@@ -1,10 +1,19 @@
 import Image from "next/image";
+import { getLocale } from "next-intl/server";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { NavigationLink } from "@/components/layout/NavigationLink";
 import { Container } from "@/components/ui/Container";
-import { navigationItems, primaryCta } from "@/data/navigation";
+import { getContent, isSupportedLocale } from "@/data/content";
+import { getNavigationItems, getPrimaryCta } from "@/data/navigation";
 
-export function Header() {
+export async function Header() {
+  const rawLocale = await getLocale();
+  const locale = isSupportedLocale(rawLocale) ? rawLocale : "fr";
+  const content = getContent(locale);
+  const navigationItems = getNavigationItems(locale);
+  const primaryCta = getPrimaryCta(locale);
+
   return (
     <header className="site-header sticky top-0 z-40 border-b border-border/70 bg-background/92 backdrop-blur-xl">
       <Container className="relative max-w-7xl">
@@ -20,7 +29,7 @@ export function Header() {
             />
             <div className="hidden sm:block">
               <span className="block text-lg font-semibold text-foreground uppercase">Nova</span>
-              <span className="block text-xs text-muted">Prototype en développement</span>
+              <span className="block text-xs text-muted">{content.brand.status}</span>
             </div>
           </NavigationLink>
 
@@ -39,7 +48,8 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="hidden min-w-fit lg:block">
+          <div className="hidden min-w-fit items-center gap-3 lg:flex">
+            <LanguageSwitcher />
             <NavigationLink
               className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-full border border-primary bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm hover:-translate-y-0.5 hover:bg-[#245f7a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
               href={primaryCta.href}
@@ -48,7 +58,7 @@ export function Header() {
             </NavigationLink>
           </div>
 
-          <MobileMenu />
+          <MobileMenu locale={locale} />
         </div>
       </Container>
     </header>

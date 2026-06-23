@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
+import { useLocale } from "next-intl";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import { localizedHref } from "@/i18n/href";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 type ButtonSize = "sm" | "md" | "lg";
@@ -63,6 +67,7 @@ function getButtonClasses({
 
 export function Button(props: ButtonProps) {
   const classes = getButtonClasses(props);
+  const locale = useLocale();
 
   if ("href" in props && props.href) {
     const { children, external, href, ...rest } = props;
@@ -82,7 +87,7 @@ export function Button(props: ButtonProps) {
     }
 
     return (
-      <Link {...rest} className={classes} href={href}>
+      <Link {...rest} className={classes} href={localizedHref(href, locale)}>
         {children}
       </Link>
     );

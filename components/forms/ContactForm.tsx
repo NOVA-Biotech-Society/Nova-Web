@@ -1,11 +1,12 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import { useId, useState, useTransition } from "react";
 import type { FormEvent } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { content } from "@/data/content";
+import { getContent } from "@/data/content";
 
 type FormState = {
   consent: boolean;
@@ -15,11 +16,85 @@ type FormState = {
   name: string;
   profile: string;
   subject: string;
+  // Honeypot — kept empty by humans, hidden from view.
+  company: string;
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
-const contactForm = content.contact.form;
+type FormMessages = {
+  fields: {
+    name: string;
+    email: string;
+    location: string;
+    profile: string;
+    subject: string;
+    message: string;
+  };
+  profilePlaceholder: string;
+  badge: string;
+  errorsBanner: string;
+  validation: Record<keyof FormState, string>;
+  submitFailed: string;
+  networkError: string;
+};
+
+const formMessages: Record<"fr" | "en", FormMessages> = {
+  fr: {
+    fields: {
+      name: "Nom",
+      email: "Email",
+      location: "Ville / pays",
+      profile: "Profil",
+      subject: "Sujet",
+      message: "Message",
+    },
+    profilePlaceholder: "Sélectionnez un profil",
+    badge: "Formulaire",
+    errorsBanner: "Vérifiez les champs indiqués avant d’envoyer votre demande.",
+    validation: {
+      name: "Indiquez votre nom.",
+      email: "Indiquez un email valide.",
+      location: "Indiquez votre ville ou pays.",
+      profile: "Sélectionnez votre profil.",
+      subject: "Indiquez un sujet.",
+      message: "Décrivez votre demande.",
+      consent:
+        "Vous devez accepter l’utilisation de ces informations pour recevoir une réponse.",
+      company: "",
+    },
+    submitFailed: "L’envoi a échoué. Merci de réessayer.",
+    networkError:
+      "Impossible de joindre le service de contact. Vérifiez votre connexion et réessayez.",
+  },
+  en: {
+    fields: {
+      name: "Name",
+      email: "Email",
+      location: "City / country",
+      profile: "Profile",
+      subject: "Subject",
+      message: "Message",
+    },
+    profilePlaceholder: "Select a profile",
+    badge: "Form",
+    errorsBanner: "Please check the highlighted fields before sending your request.",
+    validation: {
+      name: "Please enter your name.",
+      email: "Please enter a valid email.",
+      location: "Please enter your city or country.",
+      profile: "Please select your profile.",
+      subject: "Please enter a subject.",
+      message: "Please describe your request.",
+      consent:
+        "You must agree to the use of this information in order to receive a reply.",
+      company: "",
+    },
+    submitFailed: "Sending failed. Please try again.",
+    networkError:
+      "Could not reach the contact service. Check your connection and try again.",
+  },
+};
 
 const initialState: FormState = {
   consent: false,
@@ -29,6 +104,7 @@ const initialState: FormState = {
   name: "",
   profile: "",
   subject: "",
+  company: "",
 };
 
 const fieldClassName =
@@ -37,37 +113,35 @@ const fieldClassName =
 const errorFieldClassName =
   "border-red-300 bg-red-50/60 focus:border-red-500 focus:ring-red-500/20";
 
-function validateForm(formState: FormState) {
+function validateForm(formState: FormState, messages: FormMessages["validation"]) {
   const errors: FormErrors = {};
 
   if (!formState.name.trim()) {
-    errors.name = "Indiquez votre nom.";
+    errors.name = messages.name;
   }
 
-  if (!formState.email.trim()) {
-    errors.email = "Indiquez votre email.";
-  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email.trim())) {
-    errors.email = "Indiquez un email valide.";
+  if (!formState.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email.trim())) {
+    errors.email = messages.email;
   }
 
   if (!formState.location.trim()) {
-    errors.location = "Indiquez votre ville ou pays.";
+    errors.location = messages.location;
   }
 
   if (!formState.profile.trim()) {
-    errors.profile = "Sélectionnez votre profil.";
+    errors.profile = messages.profile;
   }
 
   if (!formState.subject.trim()) {
-    errors.subject = "Indiquez un sujet.";
+    errors.subject = messages.subject;
   }
 
   if (!formState.message.trim()) {
-    errors.message = "Décrivez votre demande.";
+    errors.message = messages.message;
   }
 
   if (!formState.consent) {
-    errors.consent = "Vous devez accepter l’utilisation de ces informations pour recevoir une réponse.";
+    errors.consent = messages.consent;
   }
 
   return errors;
@@ -78,10 +152,15 @@ function getFieldClassName(hasError: boolean) {
 }
 
 export function ContactForm() {
+  const locale = useLocale();
+  const content = getContent(locale);
+  const contactForm = content.contact.form;
+  const messages = formMessages[locale === "en" ? "en" : "fr"];
   const formId = useId();
   const [formState, setFormState] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   function updateField<Key extends keyof FormState>(key: Key, value: FormState[Key]) {
@@ -99,8 +178,9 @@ export function ContactForm() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSubmitError(null);
 
-    const nextErrors = validateForm(formState);
+    const nextErrors = validateForm(formState, messages.validation);
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
@@ -109,9 +189,28 @@ export function ContactForm() {
     }
 
     startTransition(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      setIsSubmitted(true);
-      setFormState(initialState);
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formState),
+        });
+
+        if (!response.ok) {
+          const data = (await response.json().catch(() => null)) as
+            | { error?: string }
+            | null;
+          setSubmitError(data?.error ?? messages.submitFailed);
+          setIsSubmitted(false);
+          return;
+        }
+
+        setIsSubmitted(true);
+        setFormState(initialState);
+      } catch {
+        setSubmitError(messages.networkError);
+        setIsSubmitted(false);
+      }
     });
   }
 
@@ -138,13 +237,23 @@ export function ContactForm() {
           className="rounded-[24px] border border-red-200 bg-red-50 px-5 py-4 text-sm leading-7 text-red-800"
           role="alert"
         >
-          Vérifiez les champs indiqués avant d’envoyer votre demande.
+          {messages.errorsBanner}
+        </div>
+      ) : null}
+
+      {submitError ? (
+        <div
+          aria-live="assertive"
+          className="rounded-[24px] border border-red-200 bg-red-50 px-5 py-4 text-sm leading-7 text-red-800"
+          role="alert"
+        >
+          {submitError}
         </div>
       ) : null}
 
       <Card className="rounded-lg border-primary/10">
         <div className="mb-7">
-          <Badge>Formulaire</Badge>
+          <Badge>{messages.badge}</Badge>
           <h2 className="mt-4 text-2xl font-semibold tracking-tight text-foreground">
             {contactForm.title}
           </h2>
@@ -154,10 +263,23 @@ export function ContactForm() {
         </div>
 
         <form className="space-y-5" noValidate onSubmit={handleSubmit}>
+          <div aria-hidden="true" className="hidden">
+            <label htmlFor={`${formId}-company`}>Ne pas remplir</label>
+            <input
+              autoComplete="off"
+              id={`${formId}-company`}
+              name="company"
+              onChange={(event) => updateField("company", event.target.value)}
+              tabIndex={-1}
+              type="text"
+              value={formState.company}
+            />
+          </div>
+
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-2">
               <label className="text-sm font-semibold text-foreground" htmlFor={`${formId}-name`}>
-                Nom
+                {messages.fields.name}
               </label>
               <input
                 aria-describedby={errors.name ? getErrorId("name") : undefined}
@@ -178,7 +300,7 @@ export function ContactForm() {
 
             <div className="space-y-2">
               <label className="text-sm font-semibold text-foreground" htmlFor={`${formId}-email`}>
-                Email
+                {messages.fields.email}
               </label>
               <input
                 aria-describedby={errors.email ? getErrorId("email") : undefined}
@@ -202,7 +324,7 @@ export function ContactForm() {
           <div className="grid gap-5 md:grid-cols-2">
             <div className="space-y-2">
               <label className="text-sm font-semibold text-foreground" htmlFor={`${formId}-location`}>
-                Ville / pays
+                {messages.fields.location}
               </label>
               <input
                 aria-describedby={errors.location ? getErrorId("location") : undefined}
@@ -223,7 +345,7 @@ export function ContactForm() {
 
             <div className="space-y-2">
               <label className="text-sm font-semibold text-foreground" htmlFor={`${formId}-profile`}>
-                Profil
+                {messages.fields.profile}
               </label>
               <select
                 aria-describedby={errors.profile ? getErrorId("profile") : undefined}
@@ -235,7 +357,7 @@ export function ContactForm() {
                 value={formState.profile}
               >
                 <option disabled value="">
-                  Sélectionnez un profil
+                  {messages.profilePlaceholder}
                 </option>
                 {contactForm.profileOptions.map((option) => (
                   <option key={option} value={option}>
@@ -253,7 +375,7 @@ export function ContactForm() {
 
           <div className="space-y-2">
             <label className="text-sm font-semibold text-foreground" htmlFor={`${formId}-subject`}>
-              Sujet
+              {messages.fields.subject}
             </label>
             <input
               aria-describedby={errors.subject ? getErrorId("subject") : undefined}
@@ -274,7 +396,7 @@ export function ContactForm() {
 
           <div className="space-y-2">
             <label className="text-sm font-semibold text-foreground" htmlFor={`${formId}-message`}>
-              Message
+              {messages.fields.message}
             </label>
             <textarea
               aria-describedby={errors.message ? getErrorId("message") : undefined}

@@ -1,25 +1,20 @@
-import Image from "next/image";
+import { getLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { ProductVisual } from "@/components/ui/ProductVisual";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { content } from "@/data/content";
+import { getContent, isSupportedLocale } from "@/data/content";
 
-export function HeroSection() {
+export async function HeroSection() {
+  const rawLocale = await getLocale();
+  const locale = isSupportedLocale(rawLocale) ? rawLocale : "fr";
+  const content = getContent(locale);
+
   return (
     <section className="relative isolate min-h-[calc(100svh-5rem)] overflow-hidden border-b border-border/70 bg-[linear-gradient(135deg,#fbfdfe_0%,#eef6f9_56%,#ffffff_100%)]">
-      <Image
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 top-12 z-0 h-[26rem] w-[26rem] object-contain opacity-[0.05] sm:h-[38rem] sm:w-[38rem] lg:right-8 lg:top-6 lg:opacity-[0.08]"
-        height={672}
-        priority
-        src="/images/logo/nova-logo-noir-transparent.png"
-        width={672}
-      />
-
       <Container className="relative z-10 max-w-7xl">
-        <div className="flex min-h-[calc(100svh-5rem)] items-center py-14 sm:py-20 lg:py-20">
+        <div className="grid min-h-[calc(100svh-5rem)] items-center gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.85fr)] lg:gap-16 lg:py-20">
           <ScrollReveal>
             <div className="max-w-4xl">
               <Badge>{content.brand.status}</Badge>
@@ -34,11 +29,19 @@ export function HeroSection() {
                   {content.cta.primary}
                 </Button>
                 <Button href="#solution" size="lg" variant="secondary">
-                  Découvrir Nova
+                  {content.cta.secondaryDevice}
                 </Button>
               </div>
             </div>
           </ScrollReveal>
+
+          <div className="hidden lg:block">
+            <ProductVisual
+              className="min-h-[30rem]"
+              note={content.brand.shortDescription}
+              title="Nova"
+            />
+          </div>
 
           <div className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 lg:block">
             <span className="block h-10 w-px bg-primary/40" aria-hidden="true" />

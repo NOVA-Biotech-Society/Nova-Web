@@ -2,12 +2,27 @@
 
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { NavigationLink } from "@/components/layout/NavigationLink";
-import { navigationItems, primaryCta } from "@/data/navigation";
+import type { SiteLocale } from "@/data/content";
+import { getNavigationItems, getPrimaryCta } from "@/data/navigation";
+import { localizedHref } from "@/i18n/href";
 
-export function MobileMenu() {
+const labels: Record<SiteLocale, { open: string; close: string }> = {
+  fr: { open: "Ouvrir le menu", close: "Fermer le menu" },
+  en: { open: "Open menu", close: "Close menu" },
+};
+
+type MobileMenuProps = {
+  locale: SiteLocale;
+};
+
+export function MobileMenu({ locale }: MobileMenuProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const navigationItems = getNavigationItems(locale);
+  const primaryCta = getPrimaryCta(locale);
+  const menuLabels = labels[locale] ?? labels.fr;
 
   return (
     <div className="lg:hidden">
@@ -18,7 +33,7 @@ export function MobileMenu() {
         onClick={() => setIsOpen((current) => !current)}
         type="button"
       >
-        <span className="sr-only">{isOpen ? "Fermer le menu" : "Ouvrir le menu"}</span>
+        <span className="sr-only">{isOpen ? menuLabels.close : menuLabels.open}</span>
         <span aria-hidden="true" className="text-lg font-semibold">
           {isOpen ? "×" : "≡"}
         </span>
@@ -30,7 +45,7 @@ export function MobileMenu() {
             <nav aria-label="Navigation mobile">
               <ul className="space-y-2">
                 {navigationItems.map((item) => {
-                  const isActive = pathname === item.href;
+                  const isActive = pathname === localizedHref(item.href, locale);
 
                   return (
                     <li key={item.href}>
@@ -50,14 +65,15 @@ export function MobileMenu() {
                 })}
               </ul>
             </nav>
-            <div className="mt-5">
+            <div className="mt-5 flex items-center justify-between gap-3">
               <NavigationLink
-                className="inline-flex h-11 w-full items-center justify-center rounded-full border border-primary bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-[#245f7a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                className="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-primary bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-[#245f7a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
                 href={primaryCta.href}
                 onNavigate={() => setIsOpen(false)}
               >
                 {primaryCta.label}
               </NavigationLink>
+              <LanguageSwitcher />
             </div>
           </div>
         </div>

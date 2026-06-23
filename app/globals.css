@@ -53,6 +53,30 @@ body {
   z-index: 60;
 }
 
+.nova-scroll-logo {
+  -webkit-mask: url("/images/logo/nova-favicon.png") center / contain no-repeat;
+  mask: url("/images/logo/nova-favicon.png") center / contain no-repeat;
+  background-color: var(--accent-strong);
+  filter: blur(1px);
+  height: clamp(20rem, 46vw, 52rem);
+  inset: 0 auto auto 0;
+  opacity: var(--nova-bg-logo-opacity, 0.06);
+  pointer-events: none;
+  position: fixed;
+  transform: translate3d(
+      var(--nova-bg-logo-x, -14vw),
+      var(--nova-bg-logo-y, 56vh),
+      0
+    )
+    rotate(var(--nova-bg-logo-rotate, -6deg))
+    scale(var(--nova-bg-logo-scale, 0.96));
+  transform-origin: center center;
+  transition: opacity 200ms ease;
+  width: clamp(20rem, 46vw, 52rem);
+  will-change: opacity, transform;
+  z-index: 5;
+}
+
 .site-header {
   transition:
     background-color 180ms ease,
@@ -197,6 +221,35 @@ textarea {
   will-change: transform;
 }
 
+.prosthesis-3d-scene {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(226, 240, 246, 0.18)),
+    linear-gradient(135deg, rgba(44, 111, 142, 0.08), rgba(255, 247, 241, 0.28) 54%, rgba(120, 167, 194, 0.1));
+  height: 100%;
+  min-height: inherit;
+  position: relative;
+}
+
+.prosthesis-3d-scene::before {
+  background-image:
+    linear-gradient(rgba(44, 111, 142, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 111, 142, 0.09) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  content: "";
+  inset: 0;
+  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 72%, transparent);
+  opacity: 0.3;
+  pointer-events: none;
+  position: absolute;
+}
+
+.prosthesis-3d-scene canvas {
+  display: block;
+  min-height: inherit;
+  position: relative;
+  z-index: 1;
+}
+
 .product-visual-frame,
 .product-visual-core,
 .product-visual-side,
@@ -289,6 +342,11 @@ textarea {
 
   .scroll-progress {
     display: none;
+  }
+
+  .nova-scroll-logo {
+    opacity: 0.05;
+    transform: translate3d(-12vw, 44vh, 0) rotate(-6deg) scale(0.98) !important;
   }
 
   .scroll-reveal {
