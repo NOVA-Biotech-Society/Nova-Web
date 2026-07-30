@@ -8,6 +8,7 @@ const routes = [
   "/fonctionnement",
   "/securite",
   "/ressources",
+  "/connect",
   "/a-propos",
   "/contact",
   "/mentions-legales",

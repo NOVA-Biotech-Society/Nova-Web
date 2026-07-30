@@ -11,6 +11,7 @@ const navigationByLocale: Record<SiteLocale, NavigationItem[]> = {
     { label: "Fonctionnement", href: "/#fonctionnement" },
     { label: "Sécurité", href: "/#securite" },
     { label: "Prototype", href: "/#prototype" },
+    { label: "Connexion", href: "/connect" },
     { label: "Contact", href: "/contact" },
   ],
   en: [
@@ -18,6 +19,7 @@ const navigationByLocale: Record<SiteLocale, NavigationItem[]> = {
     { label: "How it works", href: "/#fonctionnement" },
     { label: "Safety", href: "/#securite" },
     { label: "Prototype", href: "/#prototype" },
+    { label: "Connect", href: "/connect" },
     { label: "Contact", href: "/contact" },
   ],
 };
